@@ -225,18 +225,21 @@
 
   var LIMIT = 4000;
   function collector() {
-    var files = {}, count = 0, full = false;
+    var files = {}, count = 0, full = false, missed = 0;
     return {
       add: async function (path, file) {
         if (!wanted(path)) return;
         if (count >= LIMIT) { full = true; return; }
-        var f = await file();
-        if (f.size > 1e6) return;
-        files[path] = await f.text();
+        // One locked or cloud-only file must not stop the whole check.
+        try {
+          var f = await file();
+          if (f.size > 1e6) return;
+          files[path] = await f.text();
+        } catch (e) { missed += 1; return; }
         count += 1;
         if (count % 50 === 0) $('message').textContent = (ko ? '읽는 중: ' : 'Reading: ') + count;
       },
-      done: function () { return { files: files, full: full }; }
+      done: function () { return { files: files, full: full, missed: missed }; }
     };
   }
   async function walkEntry(entry, path, into) {
@@ -262,7 +265,8 @@
       var into = collector();
       await read(into);
       var got = into.done(), r = checkApp(got.files);
-      $('message').textContent = got.full ? (ko ? '파일이 많아 ' + LIMIT + '개까지만 확인했습니다. 앱 폴더만 골라 다시 해 보세요.' : 'Too many files: only the first ' + LIMIT + ' were checked. Try the app folder itself.') : '';
+      $('message').textContent = got.full ? (ko ? '파일이 많아 ' + LIMIT + '개까지만 확인했습니다. 앱 폴더만 골라 다시 해 보세요.' : 'Too many files: only the first ' + LIMIT + ' were checked. Try the app folder itself.')
+        : got.missed ? (ko ? '파일 ' + got.missed + '개는 읽지 못해 확인하지 않았습니다.' : got.missed + ' files could not be read and were not checked.') : '';
       if (r) show(r);
       else $('message').textContent = ko ? '앱을 찾지 못했습니다. package.json, pubspec.yaml, index.html 중 하나가 들어 있는 폴더를 넣어 주세요.' : 'No app found. Use the folder that contains package.json, pubspec.yaml or index.html.';
     } catch (e) {
@@ -286,19 +290,33 @@
       }
     });
   });
-  ['dragenter', 'dragover'].forEach(function (t) { $('drop').addEventListener(t, function (e) { e.preventDefault(); $('drop').classList.add('over'); }); });
-  ['dragleave', 'drop'].forEach(function (t) { $('drop').addEventListener(t, function () { $('drop').classList.remove('over'); }); });
-  // A folder dropped next to the box would otherwise open in the browser.
-  ['dragover', 'drop'].forEach(function (t) { doc.addEventListener(t, function (e) { e.preventDefault(); }); });
-  $('drop').addEventListener('drop', function (e) {
+  // The whole page takes the folder, so a near miss still works.
+  var over = function (on) { $('drop').classList.toggle('over', on); };
+  ['dragenter', 'dragover'].forEach(function (t) {
+    doc.addEventListener(t, function (e) {
+      if (Array.from(e.dataTransfer.types).indexOf('Files') < 0) return;
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'copy';
+      over(true);
+    });
+  });
+  doc.addEventListener('dragleave', function (e) { if (!e.relatedTarget) over(false); });
+  doc.addEventListener('drop', function (e) {
     e.preventDefault();
+    over(false);
     var entries = Array.from(e.dataTransfer.items).map(function (i) { return i.webkitGetAsEntry && i.webkitGetAsEntry(); }).filter(Boolean);
-    if (!entries.length) return;
+    root.scrollTo(0, 0);
+    if (!entries.length) {
+      $('report').hidden = true;
+      $('message').textContent = ko ? '이 방법으로는 폴더를 받지 못했습니다. "폴더 고르기" 버튼을 눌러 주세요.' : 'The folder could not be taken this way. Please use the "Choose a folder" button.';
+      return;
+    }
     run(async function (into) {
       if (entries.length === 1 && entries[0].isDirectory) return walkEntry(entries[0], '', into);
       for (var x of entries) if (x.isFile || enter(x.name)) await walkEntry(x, x.name + (x.isFile ? '' : '/'), into);
     });
   });
+  if (root.location.hash === '#drop') $('message').textContent = ko ? '여기에 폴더를 한 번 더 놓아 주세요.' : 'Please drop the folder here once more.';
   $('sample').addEventListener('click', function () {
     var fake = 'sk-' + 'aB3'.repeat(12);
     $('message').textContent = '';
