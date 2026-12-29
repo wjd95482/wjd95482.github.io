@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>앱 광고 수익 계산기 | addmememark</title>
+<meta name="description" content="하루 사용자 수와 광고 종류로 한 달 예상 수익을 계산하고, 목표 금액에 필요한 사용자 수도 확인해 보세요.">
+<meta property="og:title" content="앱 광고 수익 계산기">
+<meta property="og:description" content="하루 사용자 수와 광고 종류로 한 달 예상 수익을 계산하고, 목표 금액에 필요한 사용자 수도 확인해 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="addmememark">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://wjd95482.github.io/calculator.html">
+<meta property="og:image" content="https://wjd95482.github.io/og-ko.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://wjd95482.github.io/calculator.html">
+<link rel="alternate" hreflang="ko" href="https://wjd95482.github.io/calculator.html">
+<link rel="alternate" hreflang="en" href="https://wjd95482.github.io/en/calculator.html">
+<link rel="alternate" hreflang="x-default" href="https://wjd95482.github.io/en/calculator.html">
+<meta name="google-site-verification" content="fqQNrzh_2igFyqGwKCjycuJxX19uQwk0haekxJShWyI">
+<meta name="naver-site-verification" content="a4c11954b4ca4b0db31f741d1528f88666fd5a19">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="index.html">addmememark</a><form id="search" role="search"><input type="search" aria-label="검색" placeholder="검색 (예: 광고 안 나옴, 튕김)" autocomplete="off" enterkeyhint="go"><div class="results" hidden></div><span role="status" class="sr"></span></form><nav><a class="wide" href="calculator.html">계산기</a><a href="index.html#tools">도구</a><a href="index.html#guides">안내 글</a><a class="wide" href="about.html">소개</a><a href="en/calculator.html" hreflang="en" lang="en">English</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<h1>앱 광고 수익 계산기</h1>
+<p>광고 금액과 목표까지 넣어 더 정확하게 계산합니다. 입력한 값은 어디에도 보내지 않습니다.</p>
+<form class="tool" id="calc">
+<div class="in">
+<div class="ask"><label for="users">하루에 몇 명이 앱을 쓰나요?</label><input id="users" type="number" min="0" inputmode="numeric" value="1000"><small id="users-hint"></small></div>
+<fieldset class="ask"><legend>어떤 광고를 넣을까요?</legend><p class="note">한 사람이 하루에 몇 번쯤 볼지도 적어 주세요.</p>
+<div class="adrow"><label><input type="checkbox" id="banner-on" data-low="100" data-high="500" checked><span>화면 아래 작은 광고<small>배너</small></span></label><span class="times">하루 <input id="banner-views" type="number" min="0" step="any" value="5" aria-label="한 사람이 하루에 보는 횟수: 배너"> 번</span></div>
+<div class="adrow"><label><input type="checkbox" id="inter-on" data-low="1000" data-high="4000" checked><span>화면 전체를 덮는 광고<small>전면</small></span></label><span class="times">하루 <input id="inter-views" type="number" min="0" step="any" value="1" aria-label="한 사람이 하루에 보는 횟수: 전면"> 번</span></div>
+<div class="adrow"><label><input type="checkbox" id="reward-on" data-low="2000" data-high="8000"><span>보면 보상을 주는 광고<small>보상형</small></span></label><span class="times">하루 <input id="reward-views" type="number" min="0" step="any" value="1" aria-label="한 사람이 하루에 보는 횟수: 보상형"> 번</span></div>
+</fieldset>
+<fieldset class="ask"><legend>광고가 1,000번 나올 때 받는 금액</legend><p class="note">지금 들어 있는 금액은 <strong>예시이며, 평균이나 시세가 아닙니다.</strong> 이미 광고를 쓰고 있다면 AdMob 보고서의 "eCPM"에서 가장 낮은 날과 높은 날의 금액을 넣으세요.</p>
+<div class="pay" id="banner-pay"><b>배너</b><div class="two"><div><label for="banner-low">최소 광고 금액 (원)</label><input id="banner-low" type="number" min="0" step="any" value="100"></div><div><label for="banner-high">최대 광고 금액 (원)</label><input id="banner-high" type="number" min="0" step="any" value="500"></div></div></div>
+<div class="pay" id="inter-pay"><b>전면</b><div class="two"><div><label for="inter-low">최소 광고 금액 (원)</label><input id="inter-low" type="number" min="0" step="any" value="1000"></div><div><label for="inter-high">최대 광고 금액 (원)</label><input id="inter-high" type="number" min="0" step="any" value="4000"></div></div></div>
+<div class="pay" id="reward-pay"><b>보상형</b><div class="two"><div><label for="reward-low">최소 광고 금액 (원)</label><input id="reward-low" type="number" min="0" step="any" value="2000"></div><div><label for="reward-high">최대 광고 금액 (원)</label><input id="reward-high" type="number" min="0" step="any" value="8000"></div></div></div>
+</fieldset>
+<div class="ask"><label for="rate">1달러당 환율 (원)</label><input id="rate" type="number" min="0" step="any" value="1400"></div>
+<div class="ask"><label for="goal">목표 월수익 (선택, 원)</label><input id="goal" type="number" min="0" step="any" inputmode="numeric"><small id="goal-hint"></small></div>
+</div>
+<div class="out" aria-live="polite">
+<div class="stick">
+<p id="error" hidden>최소 광고 금액이 최대 광고 금액보다 큽니다. 두 금액을 확인해 주세요.</p>
+<div class="note">한 달 예상 수익</div><p class="big" id="result">-</p>
+<div id="banner-row"><div class="row"><span>배너</span><span id="banner-sum"></span></div><div class="bar"><i id="banner-bar"></i></div></div>
+<div id="inter-row"><div class="row"><span>전면</span><span id="inter-sum"></span></div><div class="bar"><i id="inter-bar"></i></div></div>
+<div id="reward-row"><div class="row"><span>보상형</span><span id="reward-sum"></span></div><div class="bar"><i id="reward-bar"></i></div></div>
+<dl><div id="need-box"><dt>목표를 이루는 데 필요한 하루 사용자</dt><dd id="need">-</dd></div><dt>구글의 첫 지급 기준 $100까지</dt><dd id="payout">-</dd></dl>
+<p class="note">예상 금액이며 수익을 보장하지 않습니다.</p>
+</div>
+</div>
+</form>
+</div></section>
+<div class="wrap"><article>
+<h2 id="s1">어떻게 계산하나요</h2>
+<p><strong>하루 사용자 × 한 사람이 하루에 보는 광고 수 × 30일 ÷ 1,000 × 광고 1,000번에 받는 금액</strong></p>
+<p>예를 들어 하루 1,000명이 전면 광고를 한 번씩 보면 한 달에 광고가 30,000번 나옵니다. 1,000번에 2,000원을 받는다면 60,000원입니다.</p>
+<p>받는 금액은 나라, 계절, 앱 종류에 따라 크게 달라집니다. 그래서 하나의 숫자 대신 "얼마에서 얼마 사이"로 보여 드립니다. 아직 출시 전이라면 최소 금액만 믿고 계획하는 편이 안전합니다.</p>
+<div class="ad" data-addmememark="default"></div>
+<h2 id="s2">사용자와 광고, 무엇을 먼저 늘릴까</h2>
+<p>계산기에서 두 값을 각각 두 배로 늘리면 결과는 똑같이 두 배가 됩니다. 하지만 실제로는 다릅니다. 광고를 늘리면 떠나는 사람이 생겨 사용자 수가 줄어듭니다. 먼저 다시 찾아오는 앱을 만들고, 광고는 한두 곳에서 시작해 사용 시간이 줄지 않는지 보면서 늘리세요.</p>
+</article></div>
+<script src="calc.js"></script>
+
+</main>
+<footer><div class="wrap">구글과 관련 없는 개인 운영 사이트입니다. AdMob과 AdSense는 Google LLC의 상표입니다.<br><a href="about.html">소개와 문의</a> · <a href="privacy.html">개인정보처리방침</a></div></footer>
+<script src="search.js" defer></script>
+  <script src="addmememark/ads.js" defer></script>
+</body>
+</html>

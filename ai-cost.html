@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI 사용료, 광고로 감당될까 | 앱광고 계산기</title>
+<title>AI 사용료, 광고로 감당될까 | addmememark</title>
 <meta name="description" content="AI 기능이 들어간 앱의 월 사용료와 보상형 광고 수익을 비교해, 광고 한 번에 몇 번까지 무료로 줘도 되는지 계산합니다.">
 <meta property="og:title" content="AI 사용료, 광고로 감당될까">
 <meta property="og:description" content="AI 기능이 들어간 앱의 월 사용료와 보상형 광고 수익을 비교해, 광고 한 번에 몇 번까지 무료로 줘도 되는지 계산합니다.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="앱광고 계산기">
+<meta property="og:site_name" content="addmememark">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://wjd95482.github.io/ai-cost.html">
 <meta property="og:image" content="https://wjd95482.github.io/og-ko.png">
@@ -23,46 +23,55 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="wrap"><a href="index.html">앱광고 계산기</a><a href="index.html#tools">도구</a><a href="index.html#guides">안내 글</a><a href="about.html">소개</a><a href="en/ai-cost.html" hreflang="en" lang="en">English</a></div></header>
+<header><div class="wrap"><a class="brand" href="index.html">addmememark</a><form id="search" role="search"><input type="search" aria-label="검색" placeholder="검색 (예: 광고 안 나옴, 튕김)" autocomplete="off" enterkeyhint="go"><div class="results" hidden></div><span role="status" class="sr"></span></form><nav><a class="wide" href="calculator.html">계산기</a><a href="index.html#tools">도구</a><a href="index.html#guides">안내 글</a><a class="wide" href="about.html">소개</a><a href="en/ai-cost.html" hreflang="en" lang="en">English</a></nav></div></header>
 <main>
 <section class="hero"><div class="wrap">
 <h1>AI 사용료, 광고로 감당될까?</h1>
 <p>내 앱에서 AI를 부를 때마다 돈이 나갑니다. 광고 한 번으로 AI를 몇 번까지 쓰게 해도 손해가 아닌지 확인하세요. 입력한 값은 어디에도 보내지 않습니다.</p>
 <form class="tool" id="cost">
 <div class="in">
-<fieldset style="margin-top:0"><legend>AI 한 번 쓸 때</legend><div class="two"><div><label for="tokens-in">보내는 양 (토큰)</label><input id="tokens-in" type="number" min="0" step="any" value="1000"></div><div><label for="tokens-out">받는 양 (토큰)</label><input id="tokens-out" type="number" min="0" step="any" value="500"></div><div><label for="price-in">보내는 값 (100만 토큰당 $)</label><input id="price-in" type="number" min="0" step="any" value="1"></div><div><label for="price-out">받는 값 (100만 토큰당 $)</label><input id="price-out" type="number" min="0" step="any" value="5"></div></div></fieldset>
-<fieldset><legend>사용자</legend><div class="two"><div><label for="users">하루 사용자 수 (명)</label><input id="users" type="number" min="0" value="1000"></div><div><label for="free">1인당 하루 무료 횟수</label><input id="free" type="number" min="0" step="any" value="1"></div></div></fieldset>
-<fieldset><legend>보상형 광고</legend><div class="two"><div><label for="ads">1인당 하루 시청 횟수</label><input id="ads" type="number" min="0" step="any" value="0.5"></div><div><label for="per-ad">광고 한 번에 주는 횟수</label><input id="per-ad" type="number" min="0" step="any" value="1"></div><div><label for="low">단가 낮게 (원)</label><input id="low" type="number" min="0" step="any" value="2000"></div><div><label for="high">단가 높게 (원)</label><input id="high" type="number" min="0" step="any" value="8000"></div></div></fieldset>
-<fieldset><label for="rate">환율 (1달러당 원)</label><input id="rate" type="number" min="0" step="any" value="1400"></fieldset>
-<p class="note">처음 들어 있는 숫자는 <strong>계산 방법을 보여 주는 예시이며 실제 요금이나 시세가 아닙니다.</strong> AI 가격은 쓰는 회사의 요금표에서, 단가(광고 1,000번당 수익)는 AdMob 보고서에서 확인하세요.</p>
+<div class="ask"><label for="users">하루에 몇 명이 앱을 쓰나요?</label><input id="users" type="number" min="0" inputmode="numeric" value="1000"></div>
+<div class="ask"><label for="free">한 사람이 하루에 AI를 몇 번 공짜로 쓰게 하나요?</label><input id="free" type="number" min="0" step="any" value="1"></div>
+<div class="ask"><label for="per-ad">광고를 한 번 보면 AI를 몇 번 더 쓰게 해 주나요?</label><input id="per-ad" type="number" min="0" step="any" value="1"></div>
+<div class="ask"><label for="watch">사용자 100명 중 몇 명이 광고를 볼까요?</label><input id="watch" type="number" min="0" step="any" value="50"><small>한 사람이 하루에 한 번 본다고 계산합니다.</small></div>
+<p class="note">AI 요금과 광고 금액은 <strong>계산을 보여 주기 위한 예시이며, 실제 요금이나 시세가 아닙니다.</strong> 아래에서 내 앱에 맞게 바꾸세요.</p>
+<details><summary>AI 요금 바꾸기</summary>
+<p class="note">AI는 글을 "토큰"이라는 단위로 세어 요금을 매깁니다. 가격은 쓰는 AI 회사의 요금표에 있습니다. 토큰 수를 모르면 아래 "토큰 수를 모를 때"를 보세요.</p>
+<div class="two"><div><label for="tokens-in">한 번에 보내는 토큰</label><input id="tokens-in" type="number" min="0" step="any" value="1000"></div><div><label for="tokens-out">한 번에 받는 토큰</label><input id="tokens-out" type="number" min="0" step="any" value="500"></div><div><label for="price-in">보내는 토큰 100만 개 가격 ($)</label><input id="price-in" type="number" min="0" step="any" value="1"></div><div><label for="price-out">받는 토큰 100만 개 가격 ($)</label><input id="price-out" type="number" min="0" step="any" value="5"></div></div>
+</details>
+<details id="prices"><summary>광고 금액 바꾸기</summary>
+<p class="note">보상형 광고가 1,000번 나올 때 받는 금액입니다. AdMob 보고서의 "eCPM"에서 확인할 수 있습니다.</p>
+<div class="two"><div><label for="low">최소 광고 금액 (원)</label><input id="low" type="number" min="0" step="any" value="2000"></div><div><label for="high">최대 광고 금액 (원)</label><input id="high" type="number" min="0" step="any" value="8000"></div></div><fieldset><label for="rate">1달러당 환율 (원)</label><input id="rate" type="number" min="0" step="any" value="1400"></fieldset>
+</details>
 </div>
 <div class="out" aria-live="polite">
-<p id="error" hidden>단가의 낮은 값이 높은 값보다 큽니다.</p>
-<div class="note">한 달에 남는 돈</div><p class="big" id="net">-</p>
+<p id="error" hidden>최소 광고 금액이 최대 광고 금액보다 큽니다. 두 금액을 확인해 주세요.</p>
+<div class="note" id="net-label">한 달에 남는 돈 (예상)</div><p class="big" id="net">-</p>
 <p id="verdict"></p>
-<dl><dt>AI 한 번 쓰는 비용</dt><dd id="use">-</dd><dt>광고 한 번으로 감당되는 AI 사용</dt><dd id="covers">-</dd><dt>월 AI 사용료</dt><dd id="bill">-</dd><dt>월 광고 수익</dt><dd id="income">-</dd></dl>
-<p class="note">추정치이며 수익을 보장하지 않습니다. 서버 비용과 세금은 빠져 있습니다.</p>
+<dl><dt>한 달 AI 요금</dt><dd id="bill">-</dd><dt>한 달 광고 수익</dt><dd id="income">-</dd><dt>AI를 한 번 쓸 때 드는 돈</dt><dd id="use">-</dd><dt>광고 한 번으로 감당되는 AI 사용</dt><dd id="covers">-</dd></dl>
+<p class="note">예상 금액이며 수익을 보장하지 않습니다. 서버 비용과 세금은 빠져 있습니다.</p>
 </div>
 </form>
 </div></section>
 <div class="wrap"><article>
-<h2>왜 미리 계산해야 하나요</h2>
+<h2 id="s1">왜 미리 계산해야 하나요</h2>
 <p>보통 앱은 사용자가 늘어도 비용이 조금씩만 늘어납니다. AI 기능이 있는 앱은 다릅니다. 한 번 쓸 때마다 돈이 나가므로, 한 사람에게서 손해가 나면 <strong>사용자가 늘수록 손해도 커집니다.</strong></p>
-<h2>토큰 수를 모를 때</h2>
+<h2 id="s2">토큰 수를 모를 때</h2>
 <p>토큰은 AI가 글을 세는 단위입니다. AI에게 이렇게 물어보세요.</p>
 <pre><code>이 앱에서 AI를 한 번 부를 때 보내는 토큰과 받는 토큰이
 평균 몇 개인지, 실제 응답 기록의 사용량으로 알려줘.</code></pre>
 <p>대부분의 AI 서비스는 응답에 사용한 토큰 수를 함께 보내 줍니다. 짐작한 값보다 그 숫자가 정확합니다. 앞에서 나눈 대화를 매번 함께 보내는 채팅 앱은 대화가 길어질수록 보내는 양이 계속 늘어납니다.</p>
 <div class="ad" data-addmememark="default"></div>
-<h2>모자란다면 이 순서로 줄이세요</h2>
+<h2 id="s3">모자란다면 이 순서로 줄이세요</h2>
 <ol><li><strong>무료 횟수를 줄입니다.</strong> 광고 없이 나가는 비용이라 효과가 가장 바로 나타납니다.</li><li><strong>답변 길이를 제한합니다.</strong> 받는 토큰이 보내는 토큰보다 비싼 경우가 많습니다.</li><li><strong>더 저렴한 모델로 시험해 봅니다.</strong> 단순한 분류나 짧은 요약에는 충분할 수 있습니다.</li><li><strong>같은 질문의 답을 저장해 다시 씁니다.</strong></li><li><strong>하루 최대 횟수를 정합니다.</strong> 한 사람이 아무리 많이 써도 비용이 정해진 선을 넘지 않습니다.</li></ol>
-<h2>꼭 해 둘 것</h2>
+<h2 id="s4">꼭 해 둘 것</h2>
 <p>AI 서비스의 설정에서 월 지출 한도를 걸어 두세요. 알림만으로는 사용이 멈추지 않습니다. 그리고 AI 키를 앱 안에 넣지 마세요. 이유는 <a href="api-key-safety.html">API 키 글</a>에 있습니다.</p>
 </article></div>
 <script src="tools.js"></script>
 
 </main>
 <footer><div class="wrap">구글과 관련 없는 개인 운영 사이트입니다. AdMob과 AdSense는 Google LLC의 상표입니다.<br><a href="about.html">소개와 문의</a> · <a href="privacy.html">개인정보처리방침</a></div></footer>
+<script src="search.js" defer></script>
   <script src="addmememark/ads.js" defer></script>
 </body>
 </html>

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How to create an ad consent message for European users | App Ad Calculator</title>
+<title>How to create an ad consent message for European users | addmememark</title>
 <meta name="description" content="Why apps made anywhere may need one, and the steps to publish it in AdMob.">
 <meta property="og:title" content="How to create an ad consent message for European users">
 <meta property="og:description" content="Why apps made anywhere may need one, and the steps to publish it in AdMob.">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="App Ad Calculator">
+<meta property="og:site_name" content="addmememark">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://wjd95482.github.io/en/consent-message.html">
 <meta property="og:image" content="https://wjd95482.github.io/og-en.png">
@@ -23,30 +23,31 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><div class="wrap"><a href="index.html">App Ad Calculator</a><a href="index.html#tools">Tools</a><a href="index.html#guides">Guides</a><a href="about.html">About</a><a href="../consent-message.html" hreflang="ko" lang="ko">한국어</a></div></header>
+<header><div class="wrap"><a class="brand" href="index.html">addmememark</a><form id="search" role="search"><input type="search" aria-label="Search" placeholder="Search (Try: no ads, crash)" autocomplete="off" enterkeyhint="go"><div class="results" hidden></div><span role="status" class="sr"></span></form><nav><a class="wide" href="calculator.html">Calculator</a><a href="index.html#tools">Tools</a><a href="index.html#guides">Guides</a><a class="wide" href="about.html">About</a><a href="../consent-message.html" hreflang="ko" lang="ko">한국어</a></nav></div></header>
 <main>
-<div class="wrap"><article><h1>How to create an ad consent message for European users</h1>
+<div class="wrap guide"><article><p class="crumb"><a href="index.html#guides">Guides</a> › Launch and approval</p><h1>How to create an ad consent message for European users</h1>
 <p class="date">Last checked <time datetime="2026-12-28">2026-12-28</time></p>
 <div class="answer"><p>You need one if people in Europe can use your app or site. Create it under <strong>Privacy &amp; messaging</strong> in AdMob, and be sure to press <strong>Publish</strong> at the end. A saved draft is never shown.</p></div>
-<h2>Why you need it</h2>
+<h2 id="s1">Why you need it</h2>
 <p>To show personalized ads to users in the European Economic Area (EEA), the UK and Switzerland, you must collect consent with a tool certified by Google. The messages built into AdMob and AdSense do this. What matters is <strong>where your users are</strong>, not where the app was made.</p>
-<h2>Apps: the steps in AdMob</h2>
+<h2 id="s2">Apps: the steps in AdMob</h2>
 <ol><li>Add your app to AdMob first.</li><li>Open <strong>Privacy &amp; messaging</strong> and create a message on the European regulations card.</li><li>Select the apps that show the message. Each app needs a privacy policy address.</li><li>Choose the languages your app supports.</li><li>Decide whether to show "Do not consent". If it is on, users can refuse on the first screen.</li><li>For targeting, choose the countries subject to GDPR.</li><li>Review the text and press <strong>Publish</strong>.</li></ol>
 <div class="ad" data-addmememark="default"></div>
-<h2>Your app's code needs something too</h2>
+<h2 id="s3">Your app's code needs something too</h2>
 <p>To show the message, the app must include Google's consent tool, the UMP SDK. Add a button in the settings screen as well, so users can change their mind later. If you added ads with <a href="addmememark.html">addmememark</a>, the code that checks consent before loading ads is included. If you built it yourself, ask your AI:</p>
 <pre><code>Does this app check consent with Google UMP before
 loading ads? Is there a button in settings that opens
 the privacy choices again?</code></pre>
-<h2>Websites: AdSense</h2>
+<h2 id="s4">Websites: AdSense</h2>
 <p>AdSense has a menu with the same name. Choose your site, create the message and publish it.</p>
-<h2>I do not see the message</h2>
+<h2 id="s5">I do not see the message</h2>
 <p>If you target European countries and you are somewhere else, that is normal. To check it, use a test setting that makes the development app act as if it were in Europe. Tell your AI: "Test the European consent form with the UMP debug geography setting." Turn the setting off before release.</p>
-<h2>Sources</h2><ul><li><a href="https://support.google.com/admob/answer/10113207?hl=en">Create a European regulations message for apps (AdMob Help)</a></li><li><a href="https://support.google.com/admob/answer/13554116?hl=en">Consent management requirements in the EEA, UK and Switzerland (AdMob Help)</a></li></ul><p class="note">This guide explains the settings. It is not legal advice.</p>
+<h2 id="s6">Sources</h2><ul><li><a href="https://support.google.com/admob/answer/10113207?hl=en">Create a European regulations message for apps (AdMob Help)</a></li><li><a href="https://support.google.com/admob/answer/13554116?hl=en">Consent management requirements in the EEA, UK and Switzerland (AdMob Help)</a></li></ul><p class="note">This guide explains the settings. It is not legal advice.</p>
 
-<h2>Read next</h2><ul class="list"><li><a href="ai-app-ads.html">How to add ads to an app you built with AI</a><span>Every step from test ads to your first payout, in order, with no coding knowledge needed.</span></li><li><a href="admob-ids.html">How to join AdMob and find your IDs</a><span>The difference between app IDs and ad unit IDs, what to decide before you sign up, and how long account review takes.</span></li><li><a href="ads-not-showing.html">What to check when ads do not show</a><span>If test ads appear but real ads do not, often nothing is broken and you only need to wait.</span></li><li><a href="ad-placement.html">Where should ads go in your app?</a><span>Good places for banner, interstitial and rewarded ads by type of app, and the places that put your account at risk.</span></li><li><a href="app-ads-txt.html">What is app-ads.txt, and where do you put it?</a><span>How to upload this one-line file to your developer website, and what to do if you do not have a website.</span></li><li><a href="adsense-approval.html">Getting an AI-built website ready for AdSense approval</a><span>Why the ID goes on the site before you request a review, and how to check each reason for rejection.</span></li><li><a href="release-crash.html">When only the release version of your app crashes at launch</a><span>If your app crashes only in release builds after you add ads, code shrinking may have removed something the ads need.</span></li><li><a href="play-testing.html">Google Play's 12 testers for 14 days: how to prepare</a><span>The closed testing requirement for a first app from a personal developer account, step by step.</span></li><li><a href="invalid-clicks.html">I clicked my own ad: what to do about invalid clicks</a><span>What counts as invalid traffic, what to do after an accidental click, and habits that protect your account.</span></li><li><a href="api-key-safety.html">Why you should never put an AI API key in your app</a><span>How to prevent the key leaks that often happen in apps built with AI, and what to do if yours is already out.</span></li></ul><p><a href="index.html">Estimate the ad revenue of your app</a></p></article></div>
+<nav class="more" aria-label="Read next"><strong>Read next</strong><ul class="titles"><li><a href="ads-not-showing.html">What to check when ads do not show</a></li><li><a href="release-crash.html">When only the release version of your app crashes at launch</a></li></ul></nav></article><nav class="toc" aria-label="In this guide"><strong>In this guide</strong><ul><li><a href="#s1">Why you need it</a></li><li><a href="#s2">Apps: the steps in AdMob</a></li><li><a href="#s3">Your app's code needs something too</a></li><li><a href="#s4">Websites: AdSense</a></li><li><a href="#s5">I do not see the message</a></li><li><a href="#s6">Sources</a></li></ul></nav></div>
 </main>
 <footer><div class="wrap">Run by an individual, not affiliated with Google. AdMob and AdSense are trademarks of Google LLC.<br><a href="about.html">About and contact</a> · <a href="privacy.html">Privacy policy</a></div></footer>
+<script src="../search.js" defer></script>
   <script src="../addmememark/ads.js" defer></script>
 </body>
 </html>

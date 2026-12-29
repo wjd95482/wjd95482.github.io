@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>App ad revenue calculator | addmememark</title>
+<meta name="description" content="Estimate a month of ad revenue from your daily users and the ads you show, and see how many users a goal takes.">
+<meta property="og:title" content="App ad revenue calculator">
+<meta property="og:description" content="Estimate a month of ad revenue from your daily users and the ads you show, and see how many users a goal takes.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="addmememark">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://wjd95482.github.io/en/calculator.html">
+<meta property="og:image" content="https://wjd95482.github.io/og-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://wjd95482.github.io/en/calculator.html">
+<link rel="alternate" hreflang="ko" href="https://wjd95482.github.io/calculator.html">
+<link rel="alternate" hreflang="en" href="https://wjd95482.github.io/en/calculator.html">
+<link rel="alternate" hreflang="x-default" href="https://wjd95482.github.io/en/calculator.html">
+<meta name="google-site-verification" content="fqQNrzh_2igFyqGwKCjycuJxX19uQwk0haekxJShWyI">
+<meta name="naver-site-verification" content="a4c11954b4ca4b0db31f741d1528f88666fd5a19">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="index.html">addmememark</a><form id="search" role="search"><input type="search" aria-label="Search" placeholder="Search (Try: no ads, crash)" autocomplete="off" enterkeyhint="go"><div class="results" hidden></div><span role="status" class="sr"></span></form><nav><a class="wide" href="calculator.html">Calculator</a><a href="index.html#tools">Tools</a><a href="index.html#guides">Guides</a><a class="wide" href="about.html">About</a><a href="../calculator.html" hreflang="ko" lang="ko">한국어</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<h1>App ad revenue calculator</h1>
+<p>Add what ads pay and your goal for a closer estimate. Nothing you enter is sent anywhere.</p>
+<form class="tool" id="calc">
+<div class="in">
+<div class="ask"><label for="users">How many people use your app each day?</label><input id="users" type="number" min="0" inputmode="numeric" value="1000"><small id="users-hint"></small></div>
+<fieldset class="ask"><legend>Which ads will you show?</legend><p class="note">Add about how many times one person sees them in a day.</p>
+<div class="adrow"><label><input type="checkbox" id="banner-on" data-low="0.1" data-high="0.5" checked><span>A small ad at the bottom<small>Banner</small></span></label><span class="times"> <input id="banner-views" type="number" min="0" step="any" value="5" aria-label="Times one person sees it in a day: Banner"> times a day</span></div>
+<div class="adrow"><label><input type="checkbox" id="inter-on" data-low="1" data-high="4" checked><span>An ad that fills the screen<small>Interstitial</small></span></label><span class="times"> <input id="inter-views" type="number" min="0" step="any" value="1" aria-label="Times one person sees it in a day: Interstitial"> times a day</span></div>
+<div class="adrow"><label><input type="checkbox" id="reward-on" data-low="2" data-high="8"><span>An ad people watch for a reward<small>Rewarded</small></span></label><span class="times"> <input id="reward-views" type="number" min="0" step="any" value="1" aria-label="Times one person sees it in a day: Rewarded"> times a day</span></div>
+</fieldset>
+<fieldset class="ask"><legend>What 1,000 ad views pay</legend><p class="note">The amounts filled in are <strong>examples, not averages or market rates.</strong> If you already run ads, use the lowest and highest daily "eCPM" in your AdMob report.</p>
+<div class="pay" id="banner-pay"><b>Banner</b><div class="two"><div><label for="banner-low">Minimum ad pay ($)</label><input id="banner-low" type="number" min="0" step="any" value="0.1"></div><div><label for="banner-high">Maximum ad pay ($)</label><input id="banner-high" type="number" min="0" step="any" value="0.5"></div></div></div>
+<div class="pay" id="inter-pay"><b>Interstitial</b><div class="two"><div><label for="inter-low">Minimum ad pay ($)</label><input id="inter-low" type="number" min="0" step="any" value="1"></div><div><label for="inter-high">Maximum ad pay ($)</label><input id="inter-high" type="number" min="0" step="any" value="4"></div></div></div>
+<div class="pay" id="reward-pay"><b>Rewarded</b><div class="two"><div><label for="reward-low">Minimum ad pay ($)</label><input id="reward-low" type="number" min="0" step="any" value="2"></div><div><label for="reward-high">Maximum ad pay ($)</label><input id="reward-high" type="number" min="0" step="any" value="8"></div></div></div>
+</fieldset>
+<div class="ask"><label for="goal">Monthly goal (optional, $)</label><input id="goal" type="number" min="0" step="any" inputmode="numeric"><small id="goal-hint"></small></div>
+</div>
+<div class="out" aria-live="polite">
+<div class="stick">
+<p id="error" hidden>The minimum ad pay is higher than the maximum. Check the two amounts.</p>
+<div class="note">Estimated revenue per month</div><p class="big" id="result">-</p>
+<div id="banner-row"><div class="row"><span>Banner</span><span id="banner-sum"></span></div><div class="bar"><i id="banner-bar"></i></div></div>
+<div id="inter-row"><div class="row"><span>Interstitial</span><span id="inter-sum"></span></div><div class="bar"><i id="inter-bar"></i></div></div>
+<div id="reward-row"><div class="row"><span>Rewarded</span><span id="reward-sum"></span></div><div class="bar"><i id="reward-bar"></i></div></div>
+<dl><div id="need-box"><dt>Daily users your goal takes</dt><dd id="need">-</dd></div><dt>Time to the $100 Google needs before it pays</dt><dd id="payout">-</dd></dl>
+<p class="note">This is an estimate, not a promise of revenue.</p>
+</div>
+</div>
+</form>
+</div></section>
+<div class="wrap"><article>
+<h2 id="s1">How the calculation works</h2>
+<p>A month of revenue is worked out like this.</p>
+<p><strong>Daily users × ads one person sees a day × 30 days ÷ 1,000 × pay per 1,000 ads</strong></p>
+<p>For example, if 1,000 people a day each see one full-screen ad, that is 30,000 ads a month. At $2 per 1,000, you earn $60.</p>
+<p>What ads pay varies a lot by country, season and type of app. That is why you see a range instead of a single number. Before launch, it is safer to plan with the lower number only.</p>
+<div class="ad" data-addmememark="default"></div>
+<h2 id="s2">More users or more ads: which comes first?</h2>
+<p>In the calculator, doubling either one doubles the result. Real apps behave differently: more ads make some people leave, so your user count drops. Build an app people come back to first. Then start with ads in one or two places, and add more only while time spent in the app holds up.</p>
+</article></div>
+<script src="../calc.js"></script>
+
+</main>
+<footer><div class="wrap">Run by an individual, not affiliated with Google. AdMob and AdSense are trademarks of Google LLC.<br><a href="about.html">About and contact</a> · <a href="privacy.html">Privacy policy</a></div></footer>
+<script src="../search.js" defer></script>
+  <script src="../addmememark/ads.js" defer></script>
+</body>
+</html>

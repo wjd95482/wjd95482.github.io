@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>광고 ID 검사와 app-ads.txt 만들기 | 앱광고 계산기</title>
+<title>광고 ID 검사와 app-ads.txt 만들기 | addmememark</title>
 <meta name="description" content="AdMob이나 AdSense ID를 붙여 넣으면 어떤 ID인지, 어디에 넣는지 알려 주고 app-ads.txt 내용까지 만들어 줍니다.">
 <meta property="og:title" content="광고 ID 검사와 app-ads.txt 만들기">
 <meta property="og:description" content="AdMob이나 AdSense ID를 붙여 넣으면 어떤 ID인지, 어디에 넣는지 알려 주고 app-ads.txt 내용까지 만들어 줍니다.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="앱광고 계산기">
+<meta property="og:site_name" content="addmememark">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://wjd95482.github.io/id-check.html">
 <meta property="og:image" content="https://wjd95482.github.io/og-ko.png">
@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="wrap"><a href="index.html">앱광고 계산기</a><a href="index.html#tools">도구</a><a href="index.html#guides">안내 글</a><a href="about.html">소개</a><a href="en/id-check.html" hreflang="en" lang="en">English</a></div></header>
+<header><div class="wrap"><a class="brand" href="index.html">addmememark</a><form id="search" role="search"><input type="search" aria-label="검색" placeholder="검색 (예: 광고 안 나옴, 튕김)" autocomplete="off" enterkeyhint="go"><div class="results" hidden></div><span role="status" class="sr"></span></form><nav><a class="wide" href="calculator.html">계산기</a><a href="index.html#tools">도구</a><a href="index.html#guides">안내 글</a><a class="wide" href="about.html">소개</a><a href="en/id-check.html" hreflang="en" lang="en">English</a></nav></div></header>
 <main>
 <section class="hero"><div class="wrap">
 <h1>이 ID, 어디에 넣는 거지?</h1>
@@ -35,21 +35,22 @@
 </div>
 </div></section>
 <div class="wrap"><article>
-<h2>ID 세 가지를 구분하는 법</h2>
+<h2 id="s1">ID 세 가지를 구분하는 법</h2>
 <div class="scroll"><table><thead><tr><th>모양</th><th>이름</th><th>넣는 곳</th></tr></thead><tbody><tr><td><code>ca-app-pub-숫자~숫자</code></td><td>AdMob 앱 ID</td><td>앱 설정 파일. 앱마다 하나</td></tr><tr><td><code>ca-app-pub-숫자/숫자</code></td><td>AdMob 광고 단위 ID</td><td>광고를 보여 주는 코드. 광고 종류마다 하나</td></tr><tr><td><code>ca-pub-숫자</code></td><td>AdSense 게시자 ID</td><td>웹사이트의 <code>&lt;head&gt;</code></td></tr></tbody></table></div>
-<h2>자주 하는 실수</h2>
+<h2 id="s2">자주 하는 실수</h2>
 <ul><li><strong>앱 ID와 광고 단위 ID를 바꿔 넣음.</strong> 앱이 켜지자마자 꺼지거나 광고가 나오지 않습니다.</li><li><strong>Android와 iOS의 ID를 바꿔 넣음.</strong> 모양이 같아서 이 검사로는 알 수 없습니다. AdMob에서 앱 이름과 플랫폼을 함께 확인하세요.</li><li><strong>시험용 ID를 그대로 출시함.</strong> <code>3940256099942544</code>가 들어 있으면 구글의 시험용 ID라 수익이 생기지 않습니다.</li><li><strong>인터넷 예제의 ID를 그대로 씀.</strong> 다른 사람의 ID라면 수익도 그 사람에게 갑니다.</li></ul>
 <div class="ad" data-addmememark="default"></div>
-<h2>만든 한 줄은 어떻게 쓰나요</h2>
+<h2 id="s3">만든 한 줄은 어떻게 쓰나요</h2>
 <p>메모장에 붙여 넣고, 앱이라면 <code>app-ads.txt</code>, 웹사이트라면 <code>ads.txt</code>라는 이름으로 저장해 사이트의 맨 위 주소에 올립니다. 자세한 순서는 <a href="app-ads-txt.html">app-ads.txt 글</a>에 있습니다. 이미 파일이 있다면 지우지 말고 새 줄로 추가하세요.</p>
-<h2>이 ID들은 비밀인가요</h2>
+<h2 id="s4">이 ID들은 비밀인가요</h2>
 <p>아닙니다. 앱과 웹사이트 안에 들어가 누구나 볼 수 있는 값입니다. 반대로 비밀번호, 인증 번호, <a href="api-key-safety.html">AI 서비스의 API 키</a>는 절대 붙여 넣거나 공개하면 안 됩니다.</p>
-<h2>출처</h2><ul><li><a href="https://support.google.com/admob/answer/7356431?hl=ko">앱 ID와 광고 단위 ID 찾기 (AdMob 고객센터)</a></li><li><a href="https://support.google.com/admob/answer/9363762?hl=ko">app-ads.txt 파일 설정 (AdMob 고객센터)</a></li></ul>
+<h2 id="s5">출처</h2><ul><li><a href="https://support.google.com/admob/answer/7356431?hl=ko">앱 ID와 광고 단위 ID 찾기 (AdMob 고객센터)</a></li><li><a href="https://support.google.com/admob/answer/9363762?hl=ko">app-ads.txt 파일 설정 (AdMob 고객센터)</a></li></ul>
 </article></div>
 <script src="tools.js"></script>
 
 </main>
 <footer><div class="wrap">구글과 관련 없는 개인 운영 사이트입니다. AdMob과 AdSense는 Google LLC의 상표입니다.<br><a href="about.html">소개와 문의</a> · <a href="privacy.html">개인정보처리방침</a></div></footer>
+<script src="search.js" defer></script>
   <script src="addmememark/ads.js" defer></script>
 </body>
 </html>

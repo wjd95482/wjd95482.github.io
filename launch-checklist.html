@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI로 만든 앱 출시 점검표 | 앱광고 계산기</title>
+<title>AI로 만든 앱 출시 점검표 | addmememark</title>
 <meta name="description" content="내 앱에 해당하는 항목만 골라 보여 주는 출시 전 점검표입니다. 체크한 내용은 내 브라우저에만 저장됩니다.">
 <meta property="og:title" content="AI로 만든 앱 출시 점검표">
 <meta property="og:description" content="내 앱에 해당하는 항목만 골라 보여 주는 출시 전 점검표입니다. 체크한 내용은 내 브라우저에만 저장됩니다.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="앱광고 계산기">
+<meta property="og:site_name" content="addmememark">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://wjd95482.github.io/launch-checklist.html">
 <meta property="og:image" content="https://wjd95482.github.io/og-ko.png">
@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="wrap"><a href="index.html">앱광고 계산기</a><a href="index.html#tools">도구</a><a href="index.html#guides">안내 글</a><a href="about.html">소개</a><a href="en/launch-checklist.html" hreflang="en" lang="en">English</a></div></header>
+<header><div class="wrap"><a class="brand" href="index.html">addmememark</a><form id="search" role="search"><input type="search" aria-label="검색" placeholder="검색 (예: 광고 안 나옴, 튕김)" autocomplete="off" enterkeyhint="go"><div class="results" hidden></div><span role="status" class="sr"></span></form><nav><a class="wide" href="calculator.html">계산기</a><a href="index.html#tools">도구</a><a href="index.html#guides">안내 글</a><a class="wide" href="about.html">소개</a><a href="en/launch-checklist.html" hreflang="en" lang="en">English</a></nav></div></header>
 <main>
 <div class="wrap"><article><h1>AI로 만든 앱 출시 점검표</h1>
 <p>AI가 앱을 완성했다고 해도 출시 준비가 끝난 것은 아닙니다. 내 앱에 해당하는 것을 고르면 필요한 항목만 남습니다. 체크한 내용은 이 브라우저에만 저장됩니다.</p>
@@ -31,25 +31,25 @@
 <fieldset id="about-app"><legend>내 앱은</legend><div class="pick"><label><input type="checkbox" id="has-android" checked><span>Google Play에 올린다</span></label><label><input type="checkbox" id="has-ios"><span>App Store에 올린다</span></label><label><input type="checkbox" id="has-ads" checked><span>광고가 있다</span></label><label><input type="checkbox" id="has-login"><span>회원 가입이 있다</span></label><label><input type="checkbox" id="has-ai"><span>AI 기능이 있다</span></label><label><input type="checkbox" id="has-kids"><span>어린이도 쓴다</span></label></div></fieldset>
 <div class="sticky"><strong id="progress"></strong><div class="bar"><i id="progress-bar" style="width:0"></i></div></div>
 <div id="list">
-<h2>앱이 제대로 켜지는지</h2><ul class="checks">
+<h2 id="s1">앱이 제대로 켜지는지</h2><ul class="checks">
 <li><label><input type="checkbox" id="c-release"><span>출시용으로 만든 앱을 실제로 설치해서 켜 봤다<small>개발용 화면에서는 보이지 않는 문제가 있습니다.</small></span></label></li>
 <li><label><input type="checkbox" id="c-offline"><span>인터넷을 끄고 켜도 멈추지 않는다</span></label></li>
 <li><label><input type="checkbox" id="c-first"><span>앱을 지웠다가 다시 깔아 처음 쓰는 사람처럼 써 봤다</span></label></li>
 <li><label><input type="checkbox" id="c-temp"><span>"준비 중", 예시 문구, 눌러도 반응 없는 버튼이 없다</span></label></li></ul>
-<h2>비밀과 개인정보</h2><ul class="checks">
+<h2 id="s2">비밀과 개인정보</h2><ul class="checks">
 <li><label><input type="checkbox" id="c-secret"><span>코드 안에 비밀 키나 비밀번호가 없다<small>AI에게 "값은 보여주지 말고 위치만 알려줘"라고 부탁하세요.</small></span></label></li>
 <li data-if="ai"><label><input type="checkbox" id="c-aikey"><span>AI 키는 서버에만 있고, 월 지출 한도를 걸었다<small><a href="api-key-safety.html">왜 필요한지 보기</a></small></span></label></li>
 <li data-if="ai"><label><input type="checkbox" id="c-aicost"><span>AI 사용료가 수익보다 크지 않은지 계산했다<small><a href="ai-cost.html">계산해 보기</a></small></span></label></li>
 <li><label><input type="checkbox" id="c-policy"><span>개인정보처리방침이 인터넷 주소로 열리고, 앱 안에서도 볼 수 있다</span></label></li>
 <li data-if="login"><label><input type="checkbox" id="c-delete"><span>앱 안에서 계정을 삭제할 수 있다<small>Google Play는 앱 밖의 웹페이지에서도 삭제를 요청할 수 있어야 합니다.</small></span></label></li>
 <li data-if="login"><label><input type="checkbox" id="c-others"><span>다른 계정으로 로그인했을 때 남의 정보가 보이지 않는다<small>계정 두 개를 만들어 직접 확인하세요.</small></span></label></li></ul>
-<h2>광고</h2><ul class="checks">
+<h2 id="s3">광고</h2><ul class="checks">
 <li data-if="ads"><label><input type="checkbox" id="c-ids"><span>시험용 ID를 내 ID로 바꿨다<small><a href="id-check.html">ID 검사하기</a></small></span></label></li>
 <li data-if="ads"><label><input type="checkbox" id="c-place"><span>앱을 켜거나 끌 때, 그리고 버튼 바로 옆에 광고가 없다<small><a href="ad-placement.html">광고 위치 기준</a></small></span></label></li>
 <li data-if="ads"><label><input type="checkbox" id="c-consent"><span>AdMob에서 유럽 사용자용 동의 메시지를 게시했다<small><a href="consent-message.html">만드는 방법</a></small></span></label></li>
 <li data-if="ads"><label><input type="checkbox" id="c-adstxt"><span>app-ads.txt를 개발자 웹사이트에 올렸다<small><a href="app-ads-txt.html">올리는 방법</a></small></span></label></li>
 <li data-if="kids"><label><input type="checkbox" id="c-kids"><span>어린이용 광고 설정과 스토어의 가족 정책을 확인했다<small>연령 설정과 허용되는 광고가 달라집니다. 해당 법률도 확인해야 합니다.</small></span></label></li></ul>
-<h2>스토어</h2><ul class="checks">
+<h2 id="s4">스토어</h2><ul class="checks">
 <li data-if="android"><label><input type="checkbox" id="c-play"><span>Google Play 개발자 계정을 만들고 본인 확인을 끝냈다<small>등록비는 $25이고 한 번만 냅니다.</small></span></label></li>
 <li data-if="android"><label><input type="checkbox" id="c-testers"><span>비공개 테스트 조건을 확인했다<small>2023년 11월 13일 이후 만든 개인 계정은 12명이 14일 연속 참여해야 합니다. <a href="play-testing.html">자세히</a></small></span></label></li>
 <li data-if="android"><label><input type="checkbox" id="c-api"><span>대상 API 수준이 36 이상이다<small>2026년 8월 31일부터 새 앱과 업데이트에 적용된 기준입니다.</small></span></label></li>
@@ -61,13 +61,14 @@
 <li><label><input type="checkbox" id="c-back"><span>출시한 버전의 코드를 따로 저장해 두었다</span></label></li></ul>
 </div></form>
 <div class="ad" data-addmememark="default"></div>
-<h2>이 점검표의 한계</h2><p>자주 빠뜨리는 것을 모은 목록이며, 심사 통과를 보장하지 않습니다. 앱의 종류와 나라에 따라 더 필요한 것이 있을 수 있습니다. 건강, 금융, 어린이용 앱은 스토어의 별도 정책을 꼭 확인하세요.</p>
-<h2>출처</h2><ul><li><a href="https://support.google.com/googleplay/android-developer/answer/14151465?hl=ko">새 개인 개발자 계정의 앱 테스트 요건 (Play Console 고객센터)</a></li><li><a href="https://support.google.com/googleplay/android-developer/answer/11926878?hl=ko">대상 API 수준 요건 (Play Console 고객센터)</a></li><li><a href="https://support.google.com/googleplay/android-developer/answer/10144311?hl=ko">사용자 데이터 정책 (Play Console 고객센터)</a></li><li><a href="https://support.google.com/googleplay/android-developer/answer/6112435?hl=ko">Play Console 시작하기 (Play Console 고객센터)</a></li><li><a href="https://developers.google.com/admob/android/privacy/play-data-disclosure?hl=ko">광고 SDK의 데이터 공개 (Google)</a></li><li><a href="https://developer.apple.com/app-store/review/guidelines/">App Store 심사 지침 (Apple, 영문)</a></li></ul>
+<h2 id="s5">이 점검표의 한계</h2><p>자주 빠뜨리는 것을 모은 목록이며, 심사 통과를 보장하지 않습니다. 앱의 종류와 나라에 따라 더 필요한 것이 있을 수 있습니다. 건강, 금융, 어린이용 앱은 스토어의 별도 정책을 꼭 확인하세요.</p>
+<h2 id="s6">출처</h2><ul><li><a href="https://support.google.com/googleplay/android-developer/answer/14151465?hl=ko">새 개인 개발자 계정의 앱 테스트 요건 (Play Console 고객센터)</a></li><li><a href="https://support.google.com/googleplay/android-developer/answer/11926878?hl=ko">대상 API 수준 요건 (Play Console 고객센터)</a></li><li><a href="https://support.google.com/googleplay/android-developer/answer/10144311?hl=ko">사용자 데이터 정책 (Play Console 고객센터)</a></li><li><a href="https://support.google.com/googleplay/android-developer/answer/6112435?hl=ko">Play Console 시작하기 (Play Console 고객센터)</a></li><li><a href="https://developers.google.com/admob/android/privacy/play-data-disclosure?hl=ko">광고 SDK의 데이터 공개 (Google)</a></li><li><a href="https://developer.apple.com/app-store/review/guidelines/">App Store 심사 지침 (Apple, 영문)</a></li></ul>
 </article></div>
 <script src="tools.js"></script>
 
 </main>
 <footer><div class="wrap">구글과 관련 없는 개인 운영 사이트입니다. AdMob과 AdSense는 Google LLC의 상표입니다.<br><a href="about.html">소개와 문의</a> · <a href="privacy.html">개인정보처리방침</a></div></footer>
+<script src="search.js" defer></script>
   <script src="addmememark/ads.js" defer></script>
 </body>
 </html>

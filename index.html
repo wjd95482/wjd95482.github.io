@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>앱 광고 수익 계산기 | 앱광고 계산기</title>
-<meta name="description" content="하루 사용자 수로 앱의 월 광고 수익을 계산하고, 목표 금액에 필요한 사용자 수까지 거꾸로 구해 보세요.">
-<meta property="og:title" content="앱 광고 수익 계산기">
-<meta property="og:description" content="하루 사용자 수로 앱의 월 광고 수익을 계산하고, 목표 금액에 필요한 사용자 수까지 거꾸로 구해 보세요.">
+<title>앱에 광고 붙이기, AI에게 한마디면 됩니다 | addmememark</title>
+<meta name="description" content="addmememark은 AI가 앱과 웹사이트에 광고를 붙이고 점검하게 해 주는 무료 도구입니다. 시험용 광고부터 첫 수익까지 순서대로 안내합니다.">
+<meta property="og:title" content="앱에 광고 붙이기, AI에게 한마디면 됩니다">
+<meta property="og:description" content="addmememark은 AI가 앱과 웹사이트에 광고를 붙이고 점검하게 해 주는 무료 도구입니다. 시험용 광고부터 첫 수익까지 순서대로 안내합니다.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="앱광고 계산기">
+<meta property="og:site_name" content="addmememark">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://wjd95482.github.io/">
 <meta property="og:image" content="https://wjd95482.github.io/og-ko.png">
@@ -23,48 +23,57 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="wrap"><a href="index.html">앱광고 계산기</a><a href="index.html#tools">도구</a><a href="index.html#guides">안내 글</a><a href="about.html">소개</a><a href="en/index.html" hreflang="en" lang="en">English</a></div></header>
+<header><div class="wrap"><a class="brand" href="index.html">addmememark</a><form id="search" role="search"><input type="search" aria-label="검색" placeholder="검색 (예: 광고 안 나옴, 튕김)" autocomplete="off" enterkeyhint="go"><div class="results" hidden></div><span role="status" class="sr"></span></form><nav><a class="wide" href="calculator.html">계산기</a><a href="index.html#tools">도구</a><a href="index.html#guides">안내 글</a><a class="wide" href="about.html">소개</a><a href="en/index.html" hreflang="en" lang="en">English</a></nav></div></header>
 <main>
 <section class="hero"><div class="wrap">
-<h1>내 앱은 광고로 얼마를 벌까?</h1>
-<p>하루 사용자 수와 광고 횟수를 넣으면 월 예상 수익과, 목표 금액에 필요한 사용자 수가 나옵니다. 입력한 값은 어디에도 보내지 않습니다.</p>
-<form class="tool" id="calc">
-<div class="in">
-<div class="two"><div><label for="users">하루 사용자 수 (명)</label><input id="users" type="number" min="0" inputmode="numeric" value="1000"></div>
-<div><label for="goal">월 목표 금액 (원)</label><input id="goal" type="number" min="0" inputmode="numeric" value="300000"></div></div>
-<fieldset><legend>배너</legend><div class="three"><div><label for="banner-views">1인당 하루 횟수</label><input id="banner-views" type="number" min="0" step="any" value="5"></div><div><label for="banner-low">단가 낮게</label><input id="banner-low" type="number" min="0" step="any" value="100"></div><div><label for="banner-high">단가 높게</label><input id="banner-high" type="number" min="0" step="any" value="500"></div></div></fieldset>
-<fieldset><legend>전면</legend><div class="three"><div><label for="inter-views">1인당 하루 횟수</label><input id="inter-views" type="number" min="0" step="any" value="1"></div><div><label for="inter-low">단가 낮게</label><input id="inter-low" type="number" min="0" step="any" value="1000"></div><div><label for="inter-high">단가 높게</label><input id="inter-high" type="number" min="0" step="any" value="4000"></div></div></fieldset>
-<fieldset><legend>보상형</legend><div class="three"><div><label for="reward-views">1인당 하루 횟수</label><input id="reward-views" type="number" min="0" step="any" value="0.3"></div><div><label for="reward-low">단가 낮게</label><input id="reward-low" type="number" min="0" step="any" value="2000"></div><div><label for="reward-high">단가 높게</label><input id="reward-high" type="number" min="0" step="any" value="8000"></div></div></fieldset>
-<fieldset><label for="rate">환율 (1달러당 원)</label><input id="rate" type="number" min="0" step="any" value="1400"></fieldset>
-<p class="note">단가는 광고 1,000번당 수익(eCPM, 원)입니다. 처음 들어 있는 숫자는 <strong>계산 방법을 보여 주는 예시이며 평균이나 시세가 아닙니다.</strong> 광고를 이미 쓰고 있다면 AdMob 보고서의 eCPM을 넣으세요.</p>
+<h1>앱에 광고 붙이기, AI에게 한마디면 됩니다</h1>
+<p>addmememark은 AI가 내 앱에 광고를 제대로 붙이고 점검까지 하게 해 주는 무료 도구입니다.</p>
+<div class="tool">
+<div class="in"><div class="note">쓰고 있는 AI에게 붙여 넣으세요</div><pre class="request"><code id="ask">npx addmememark 를 사용해서 내 앱에 광고를 붙여줘.
+시험용 광고로 먼저 보여주고, 어디에 왜 넣었는지 설명해줘.</code></pre>
+<div class="actions"><button type="button" data-copy="ask">요청문 복사</button><a href="addmememark.html">자세히 보기</a></div>
+<p class="note">Claude Code, Cursor, Codex 같은 AI 도구에서 쓸 수 있습니다.</p></div>
+<div class="out"><ol class="steps"><li><b>붙여 넣기</b><span>AI가 앱을 살펴보고 어울리는 자리에 광고를 넣습니다.</span></li><li><b>시험용 광고로 확인</b><span>구글에 가입하기 전에도 내 앱에서 바로 볼 수 있습니다.</span></li><li><b>내 광고로 바꾸기</b><span>가입하고 받은 ID를 AI에게 알려 주면 바꿔 줍니다.</span></li></ol></div>
 </div>
-<div class="out" aria-live="polite">
-<p id="error" hidden>단가의 낮은 값이 높은 값보다 큽니다.</p>
-<div class="note">월 예상 수익</div><p class="big" id="result">-</p>
-<div class="row"><span>배너</span><span id="banner-sum"></span></div><div class="bar"><i id="banner-bar"></i></div>
-<div class="row"><span>전면</span><span id="inter-sum"></span></div><div class="bar"><i id="inter-bar"></i></div>
-<div class="row"><span>보상형</span><span id="reward-sum"></span></div><div class="bar"><i id="reward-bar"></i></div>
-<dl><dt>목표 금액에 필요한 하루 사용자</dt><dd id="need">-</dd><dt>첫 지급 기준 $100까지</dt><dd id="payout">-</dd></dl>
-<p class="note">추정치이며 수익을 보장하지 않습니다.</p>
-</div>
-</form>
 </div></section>
 <div class="wrap">
-<h2>어떻게 계산하나요</h2>
-<p>월 수익 = 하루 사용자 × 1인당 하루 광고 횟수 × 30일 ÷ 1,000 × 단가입니다. 예를 들어 하루 1,000명이 전면 광고를 한 번씩 보고 단가가 2,000원이면, 한 달 노출은 30,000번이고 수익은 60,000원입니다.</p>
-<p>단가는 나라, 계절, 앱 종류, 광고 형식에 따라 크게 달라집니다. 그래서 하나의 숫자 대신 낮은 값과 높은 값을 함께 넣어 범위로 봅니다. 출시 전이라면 낮은 값만 믿고 계획하는 편이 안전합니다.</p>
-<div class="ad" data-addmememark="default"></div>
-<h2>사용자 수와 광고 횟수, 무엇을 먼저 늘릴까</h2>
-<p>계산기에서 두 값을 각각 두 배로 늘리면 결과는 똑같이 두 배가 됩니다. 하지만 실제로는 다릅니다. 광고를 늘리면 떠나는 사람이 생겨 사용자 수가 줄어듭니다. 먼저 다시 찾아오는 앱을 만들고, 광고는 한두 곳에서 시작해 사용 시간이 줄지 않는지 보면서 늘리세요.</p>
-<h2 id="tools">다른 도구</h2>
-<ul class="list"><li><a href="addmememark.html">addmememark: 광고 붙이기 무료 도구</a><span>Expo, Flutter 앱과 웹사이트에 광고를 붙이고 점검까지 해 주는 무료 도구입니다. AI에게 한마디로 맡길 수 있습니다.</span></li><li><a href="ai-cost.html">AI 사용료, 광고로 감당될까</a><span>AI 기능이 들어간 앱의 월 사용료와 보상형 광고 수익을 비교해, 광고 한 번에 몇 번까지 무료로 줘도 되는지 계산합니다.</span></li><li><a href="id-check.html">광고 ID 검사와 app-ads.txt 만들기</a><span>AdMob이나 AdSense ID를 붙여 넣으면 어떤 ID인지, 어디에 넣는지 알려 주고 app-ads.txt 내용까지 만들어 줍니다.</span></li><li><a href="prompt-maker.html">광고 붙이기 프롬프트 만들기</a><span>앱 종류와 지금 단계를 고르면 AI에게 그대로 붙여 넣을 수 있는 요청문을 만들어 줍니다.</span></li><li><a href="launch-checklist.html">AI로 만든 앱 출시 점검표</a><span>내 앱에 해당하는 항목만 골라 보여 주는 출시 전 점검표입니다. 체크한 내용은 내 브라우저에만 저장됩니다.</span></li></ul>
+<h2 id="s1">addmememark이 해 주는 일</h2>
+<div class="does"><div><h3>계정을 지켜 줍니다</h3><p>개발 중에는 시험용 광고만 나와서, 내 광고를 실수로 눌러 계정이 정지될 위험을 줄입니다.</p></div><div><h3>빠진 것을 찾아 줍니다</h3><p>잘못 넣은 ID, 앱이 꺼지는 원인, 광고 규칙 위반을 점검합니다.</p></div><div><h3>다음 할 일을 알려 줍니다</h3><p>첫 수익까지 무엇이 끝났고 무엇이 남았는지 순서대로 보여 줍니다.</p></div></div>
+<p>수수료 없이 광고 수익은 전부 내 구글 계정으로 들어갑니다. Expo 앱, Flutter 앱, 웹사이트를 지원합니다.</p>
+<h2 id="calculator">광고를 붙이면 얼마나 벌까요?</h2>
+<p>두 가지만 고르면 한 달 예상 수익이 나옵니다.</p>
+<form class="tool framed" id="calc">
+<div class="in">
+<div class="ask"><label for="users">하루에 몇 명이 앱을 쓰나요?</label><input id="users" type="number" min="0" inputmode="numeric" value="1000"><small id="users-hint"></small></div>
+<fieldset class="ask"><legend>어떤 광고를 넣을까요?</legend><p class="note">한 사람이 하루에 몇 번쯤 볼지도 적어 주세요.</p>
+<div class="adrow"><label><input type="checkbox" id="banner-on" data-low="100" data-high="500" checked><span>화면 아래 작은 광고<small>배너</small></span></label><span class="times">하루 <input id="banner-views" type="number" min="0" step="any" value="5" aria-label="한 사람이 하루에 보는 횟수: 배너"> 번</span></div>
+<div class="adrow"><label><input type="checkbox" id="inter-on" data-low="1000" data-high="4000" checked><span>화면 전체를 덮는 광고<small>전면</small></span></label><span class="times">하루 <input id="inter-views" type="number" min="0" step="any" value="1" aria-label="한 사람이 하루에 보는 횟수: 전면"> 번</span></div>
+<div class="adrow"><label><input type="checkbox" id="reward-on" data-low="2000" data-high="8000"><span>보면 보상을 주는 광고<small>보상형</small></span></label><span class="times">하루 <input id="reward-views" type="number" min="0" step="any" value="1" aria-label="한 사람이 하루에 보는 횟수: 보상형"> 번</span></div>
+</fieldset>
+</div>
+<div class="out" aria-live="polite">
+<p id="error" hidden>최소 광고 금액이 최대 광고 금액보다 큽니다. 두 금액을 확인해 주세요.</p>
+<div class="note">한 달 예상 수익</div><p class="big" id="result">-</p>
+<div id="banner-row"><div class="row"><span>배너</span><span id="banner-sum"></span></div><div class="bar"><i id="banner-bar"></i></div></div>
+<div id="inter-row"><div class="row"><span>전면</span><span id="inter-sum"></span></div><div class="bar"><i id="inter-bar"></i></div></div>
+<div id="reward-row"><div class="row"><span>보상형</span><span id="reward-sum"></span></div><div class="bar"><i id="reward-bar"></i></div></div>
+<p class="note">예시 금액으로 계산한 값이며, 실제 수익은 다를 수 있습니다.</p>
+<a class="button" id="detail" href="calculator.html">상세 계산기로 더 정확히 보기</a>
+</div>
+</form>
+<h2 id="tools">무료 도구</h2>
+<div class="tiles"><a href="calculator.html"><b>광고 수익 계산기</b><span>한 달 예상 수익과 목표를 자세히 봅니다</span></a><a href="ai-cost.html"><b>AI 사용료 계산</b><span>광고 수익으로 AI 요금이 감당되는지 봅니다</span></a><a href="id-check.html"><b>광고 ID 검사</b><span>붙여 넣은 ID가 무엇이고 어디에 쓰는지 봅니다</span></a><a href="store-text.html"><b>스토어 문구 검사</b><span>앱 이름과 설명의 글자 수를 확인합니다</span></a><a href="prompt-maker.html"><b>AI 요청문 만들기</b><span>AI에게 붙여 넣을 말을 만들어 줍니다</span></a><a href="launch-checklist.html"><b>출시 점검표</b><span>내 앱에 필요한 항목만 골라 체크합니다</span></a></div>
 <h2 id="guides">안내 글</h2>
-<ul class="list"><li><a href="ai-app-ads.html">AI로 만든 앱에 광고 붙이는 순서</a><span>코드를 몰라도 따라 할 수 있도록, 테스트 광고부터 첫 수익까지 순서대로 정리했습니다.</span></li><li><a href="admob-ids.html">AdMob 가입하고 ID 찾는 법</a><span>앱 ID와 광고 단위 ID의 차이, 가입 전에 정해야 할 것, 계정 확인에 걸리는 시간을 정리했습니다.</span></li><li><a href="ads-not-showing.html">광고가 안 나올 때 확인할 것</a><span>테스트 광고는 나오는데 진짜 광고가 안 나온다면, 고장이 아니라 기다려야 하는 경우가 많습니다.</span></li><li><a href="ad-placement.html">광고, 어디에 넣어야 할까</a><span>배너, 전면, 보상형 광고가 어울리는 자리와 계정이 위험해지는 자리를 앱 종류별로 정리했습니다.</span></li><li><a href="app-ads-txt.html">app-ads.txt가 뭐고 어디에 올리나요</a><span>한 줄짜리 파일을 개발자 웹사이트에 올리는 방법과, 웹사이트가 없을 때의 해결책입니다.</span></li><li><a href="adsense-approval.html">AI로 만든 웹사이트, 애드센스 승인 준비</a><span>ID를 먼저 넣고 검토를 요청하는 순서와, 승인되지 않는 이유를 하나씩 확인하는 방법입니다.</span></li><li><a href="release-crash.html">개발할 땐 되는데 출시용 앱만 바로 꺼질 때</a><span>광고를 넣은 뒤 출시용 빌드에서만 앱이 꺼진다면, 코드 압축이 광고에 필요한 부분을 지웠을 수 있습니다.</span></li><li><a href="play-testing.html">Google Play 테스터 12명, 14일 조건 준비하기</a><span>개인 개발자 계정으로 첫 앱을 올릴 때 필요한 비공개 테스트의 조건과 순서를 정리했습니다.</span></li><li><a href="invalid-clicks.html">내 광고를 눌러 버렸어요: 무효 클릭 대처법</a><span>무효 트래픽으로 보는 행동과, 실수로 눌렀을 때 할 일, 계정을 지키는 습관을 정리했습니다.</span></li><li><a href="consent-message.html">유럽 사용자용 광고 동의 메시지 만들기</a><span>한국에서 만든 앱도 필요한 이유와, AdMob에서 동의 메시지를 게시하는 순서입니다.</span></li><li><a href="api-key-safety.html">AI API 키를 앱에 넣으면 안 되는 이유</a><span>AI로 만든 앱에서 자주 생기는 키 노출 사고를 막는 방법과, 이미 노출됐을 때 할 일입니다.</span></li></ul>
+<p>지금 하고 있는 단계에서 필요한 글을 골라 보세요.</p>
+<div class="stages"><section><h3>처음 붙이기</h3><ul class="titles"><li><a href="ai-app-ads.html">AI로 만든 앱에 광고 붙이는 순서</a></li><li><a href="admob-ids.html">AdMob 가입하고 ID 찾는 법</a></li><li><a href="ad-placement.html">광고, 어디에 넣어야 할까</a></li></ul></section><section><h3>출시하고 승인받기</h3><ul class="titles"><li><a href="play-testing.html">Google Play 테스터 12명, 14일 조건 준비하기</a></li><li><a href="app-ads-txt.html">app-ads.txt가 뭐고 어디에 올리나요</a></li><li><a href="adsense-approval.html">AI로 만든 웹사이트, 애드센스 승인 준비</a></li><li><a href="consent-message.html">유럽 사용자용 광고 동의 메시지 만들기</a></li></ul></section><section><h3>문제가 생겼을 때</h3><ul class="titles"><li><a href="ads-not-showing.html">광고가 안 나올 때 확인할 것</a></li><li><a href="release-crash.html">개발할 땐 되는데 출시용 앱만 바로 꺼질 때</a></li><li><a href="invalid-clicks.html">내 광고를 눌러 버렸어요: 무효 클릭 대처법</a></li><li><a href="api-key-safety.html">AI API 키를 앱에 넣으면 안 되는 이유</a></li></ul></section></div>
+<div class="ad" data-addmememark="default"></div>
 </div>
 <script src="calc.js"></script>
+<script src="tools.js"></script>
 
 </main>
 <footer><div class="wrap">구글과 관련 없는 개인 운영 사이트입니다. AdMob과 AdSense는 Google LLC의 상표입니다.<br><a href="about.html">소개와 문의</a> · <a href="privacy.html">개인정보처리방침</a></div></footer>
+<script src="search.js" defer></script>
   <script src="addmememark/ads.js" defer></script>
 </body>
 </html>

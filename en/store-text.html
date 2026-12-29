@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Store listing text checker | addmememark</title>
+<meta name="description" content="See at once whether your app name and descriptions fit the limits of Google Play and the App Store, and whether the name contains words that cause trouble.">
+<meta property="og:title" content="Store listing text checker">
+<meta property="og:description" content="See at once whether your app name and descriptions fit the limits of Google Play and the App Store, and whether the name contains words that cause trouble.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="addmememark">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://wjd95482.github.io/en/store-text.html">
+<meta property="og:image" content="https://wjd95482.github.io/og-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://wjd95482.github.io/en/store-text.html">
+<link rel="alternate" hreflang="ko" href="https://wjd95482.github.io/store-text.html">
+<link rel="alternate" hreflang="en" href="https://wjd95482.github.io/en/store-text.html">
+<link rel="alternate" hreflang="x-default" href="https://wjd95482.github.io/en/store-text.html">
+<meta name="google-site-verification" content="fqQNrzh_2igFyqGwKCjycuJxX19uQwk0haekxJShWyI">
+<meta name="naver-site-verification" content="a4c11954b4ca4b0db31f741d1528f88666fd5a19">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="index.html">addmememark</a><form id="search" role="search"><input type="search" aria-label="Search" placeholder="Search (Try: no ads, crash)" autocomplete="off" enterkeyhint="go"><div class="results" hidden></div><span role="status" class="sr"></span></form><nav><a class="wide" href="calculator.html">Calculator</a><a href="index.html#tools">Tools</a><a href="index.html#guides">Guides</a><a class="wide" href="about.html">About</a><a href="../store-text.html" hreflang="ko" lang="ko">한국어</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<h1>Is this text ready for the store?</h1>
+<p>Paste your app name and descriptions to check their length and find wording that often causes trouble. The text is checked in your browser and never sent anywhere.</p>
+<form class="tool" id="store">
+<div class="in">
+<label for="s-name">App name</label><input id="s-name" autocomplete="off">
+<div class="gap"><label for="s-short">Short description (Google Play)</label><input id="s-short" autocomplete="off"></div>
+<div class="gap"><label for="s-subtitle">Subtitle (App Store)</label><input id="s-subtitle" autocomplete="off"></div>
+<div class="gap"><label for="s-keywords">Keywords (App Store, separated by commas)</label><input id="s-keywords" autocomplete="off"></div>
+<div class="gap"><label for="s-full">Full description (both stores)</label><textarea id="s-full"></textarea></div>
+</div>
+<div class="out"><div id="s-counts"></div><div aria-live="polite"><ul class="ids" id="s-issues"></ul><p id="s-ok"></p></div></div>
+</form>
+</div></section>
+<div class="wrap"><article>
+<h2 id="s1">Length limits by store</h2>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Google Play</th><th>App Store</th></tr></thead><tbody><tr><td>App name</td><td>30 characters</td><td>2 to 30 characters</td></tr><tr><td>One-line summary</td><td>Short description, 80</td><td>Subtitle, 30</td></tr><tr><td>Keywords</td><td>No such field</td><td>100 bytes</td></tr><tr><td>Full description</td><td>4,000 characters</td><td>4,000 characters</td></tr></tbody></table></div>
+<h2 id="s2">Keywords are counted in bytes</h2>
+<p>Apple describes the App Store keyword limit in <strong>bytes</strong>, not characters. An English letter takes one byte, an accented letter usually two, and a Korean, Japanese or Chinese character three. People can already find your app by its name and your company name, so do not repeat those.</p>
+<div class="ad" data-addmememark="default"></div>
+<h2 id="s3">What to keep out of the app name</h2>
+<p>Google Play asks you not to use these in an app name:</p>
+<ul><li>Emojis, emoticons and repeated special characters</li><li>Words in all capitals, unless that is your brand name</li><li>Claims about rank or success, such as "#1" or "Popular"</li><li>Prices and promotions, such as "10% off" or "free for a limited time"</li></ul>
+<p>In the full description, do not repeat keywords or quote reviews without saying who wrote them.</p>
+<h2 id="s4">Limits of this checker</h2>
+<p>It only looks for known wording. Text without a warning can still be rejected, and a flagged word can be fine if it really is your brand name. Check for names of other apps and companies yourself.</p>
+<h2 id="s5">Sources</h2><ul><li><a href="https://support.google.com/googleplay/android-developer/answer/9859152?hl=en">Create and set up your app (Play Console Help)</a></li><li><a href="https://support.google.com/googleplay/android-developer/answer/9898842?hl=en">Metadata policy (Play Console Help)</a></li><li><a href="https://developer.apple.com/help/app-store-connect/reference/app-information/app-information/">App information (Apple)</a></li><li><a href="https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/">Platform version information (Apple)</a></li></ul>
+</article></div>
+<script src="../tools.js"></script>
+
+</main>
+<footer><div class="wrap">Run by an individual, not affiliated with Google. AdMob and AdSense are trademarks of Google LLC.<br><a href="about.html">About and contact</a> · <a href="privacy.html">Privacy policy</a></div></footer>
+<script src="../search.js" defer></script>
+  <script src="../addmememark/ads.js" defer></script>
+</body>
+</html>

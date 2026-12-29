@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Prompt maker for adding ads | App Ad Calculator</title>
+<title>Prompt maker for adding ads | addmememark</title>
 <meta name="description" content="Pick your type of app and the step you are on, and get a prompt you can paste into your AI tool.">
 <meta property="og:title" content="Prompt maker for adding ads">
 <meta property="og:description" content="Pick your type of app and the step you are on, and get a prompt you can paste into your AI tool.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="App Ad Calculator">
+<meta property="og:site_name" content="addmememark">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://wjd95482.github.io/en/prompt-maker.html">
 <meta property="og:image" content="https://wjd95482.github.io/og-en.png">
@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><div class="wrap"><a href="index.html">App Ad Calculator</a><a href="index.html#tools">Tools</a><a href="index.html#guides">Guides</a><a href="about.html">About</a><a href="../prompt-maker.html" hreflang="ko" lang="ko">한국어</a></div></header>
+<header><div class="wrap"><a class="brand" href="index.html">addmememark</a><form id="search" role="search"><input type="search" aria-label="Search" placeholder="Search (Try: no ads, crash)" autocomplete="off" enterkeyhint="go"><div class="results" hidden></div><span role="status" class="sr"></span></form><nav><a class="wide" href="calculator.html">Calculator</a><a href="index.html#tools">Tools</a><a href="index.html#guides">Guides</a><a class="wide" href="about.html">About</a><a href="../prompt-maker.html" hreflang="ko" lang="ko">한국어</a></nav></div></header>
 <main>
 <section class="hero"><div class="wrap">
 <h1>What should you tell your AI?</h1>
@@ -38,19 +38,20 @@
 </form>
 </div></section>
 <div class="wrap"><article>
-<h2>Why such a long prompt?</h2>
+<h2 id="s1">Why such a long prompt?</h2>
 <p>AI will build something even if you only say "add ads". The problems appear in the parts that are hard to check. These prompts include the conditions beginners tend to miss.</p>
 <ul><li><strong>Start with test ads.</strong> Tapping your own real ads during development counts as invalid clicks.</li><li><strong>Use one or two places only.</strong> With many ads from the start, it is hard to tell what causes a problem.</li><li><strong>Ask for reasons.</strong> An explanation makes a bad position easy to spot.</li><li><strong>Ask for a check at the end.</strong> Something can be missing even when the AI says it is done.</li></ul>
 <div class="ad" data-addmememark="default"></div>
-<h2>Good habits when working with AI</h2>
+<h2 id="s2">Good habits when working with AI</h2>
 <ol><li>Ask for one thing at a time.</li><li>Before a change, ask it to save (commit) the current state so you can go back.</li><li>When there is an error, paste the whole message. Remove any passwords or keys first.</li><li>If the same error survives two fixes, say "Do not change anything yet. List the possible causes and check them first."</li></ol>
-<h2>The tool in the prompts</h2>
+<h2 id="s3">The tool in the prompts</h2>
 <p><a href="addmememark.html">addmememark</a> is a free tool made by the person who runs this site. If you use something else, remove those lines. The other conditions still apply.</p>
 </article></div>
 <script src="../tools.js"></script>
 
 </main>
 <footer><div class="wrap">Run by an individual, not affiliated with Google. AdMob and AdSense are trademarks of Google LLC.<br><a href="about.html">About and contact</a> · <a href="privacy.html">Privacy policy</a></div></footer>
+<script src="../search.js" defer></script>
   <script src="../addmememark/ads.js" defer></script>
 </body>
 </html>

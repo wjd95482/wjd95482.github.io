@@ -29,7 +29,29 @@
     };
   }
 
-  if (typeof module === 'object' && module.exports) { module.exports = { findIds: findIds, aiCost: aiCost }; return; }
+  /** Limits from Play Console Help and App Store Connect Help. Apple counts keywords in bytes. */
+  function storeText(v) {
+    var length = function (s) { return Array.from(s.trim()).length; };
+    var bytes = function (s) { return new TextEncoder().encode(s.trim()).length; };
+    var name = v.name.trim();
+    var counts = [
+      { id: 'name', used: length(name), max: 30 }, { id: 'short', used: length(v.short), max: 80 }, { id: 'subtitle', used: length(v.subtitle), max: 30 },
+      { id: 'keywords', used: bytes(v.keywords), max: 100, bytes: true }, { id: 'full', used: length(v.full), max: 4000 }
+    ];
+    var issues = [];
+    var words = v.keywords.split(',').map(function (w) { return w.trim().toLowerCase(); }).filter(Boolean);
+    if (/(?![©®™])\p{Extended_Pictographic}/u.test(name)) issues.push('emoji');
+    if (/([^\p{L}\p{N}\s])\1|[★☆♥♡◆◇●■▶]/u.test(name)) issues.push('symbols');
+    if (/\b[A-Z]{5,}\b/.test(name)) issues.push('caps');
+    if (/\d\s?위(?![가-힣])|최고|인기|베스트|올해의|#\s?1\b|\b(best|top|popular|no\.\s?1)\b/i.test(name)) issues.push('rank');
+    if (/무료|공짜|할인|세일|이벤트|\d\s?%|\b(free|sale|discount)\b/i.test(name)) issues.push('price');
+    if (/,\s/.test(v.keywords.trim())) issues.push('keyword-spaces');
+    if (words.some(function (w, i) { return words.indexOf(w) !== i; })) issues.push('keyword-twice');
+    if (name && words.some(function (w) { return w.length > 1 && name.toLowerCase().indexOf(w) >= 0; })) issues.push('keyword-in-name');
+    return { counts: counts, issues: issues };
+  }
+
+  if (typeof module === 'object' && module.exports) { module.exports = { findIds: findIds, aiCost: aiCost, storeText: storeText }; return; }
   var doc = root.document;
   var ko = doc.documentElement.lang !== 'en';
   var $ = function (id) { return doc.getElementById(id); };
@@ -85,18 +107,20 @@
     var uses = function (n) { return n.toLocaleString(ko ? 'ko-KR' : 'en-US', { maximumFractionDigits: 1 }) + (ko ? '번' : ''); };
     var draw = function () {
       var rate = $('rate') ? num('rate') : 1;
-      var v = { users: num('users'), free: num('free'), ads: num('ads'), perAd: num('per-ad'), tokensIn: num('tokens-in'), tokensOut: num('tokens-out'), priceIn: num('price-in') * rate, priceOut: num('price-out') * rate, low: num('low'), high: num('high') };
+      var v = { users: num('users'), free: num('free'), ads: num('watch') / 100, perAd: num('per-ad'), tokensIn: num('tokens-in'), tokensOut: num('tokens-out'), priceIn: num('price-in') * rate, priceOut: num('price-out') * rate, low: num('low'), high: num('high') };
       $('error').hidden = v.low <= v.high;
-      if (v.low > v.high) return;
+      if (v.low > v.high) { $('prices').open = true; return; }
       var r = aiCost(v);
-      $('net').textContent = range(r.netLow, r.netHigh, money);
+      var short = r.netHigh < 0;
+      $('net-label').textContent = ko ? (short ? '한 달에 모자라는 돈 (예상)' : '한 달에 남는 돈 (예상)') : (short ? 'Short each month (estimate)' : 'Left over each month (estimate)');
+      $('net').textContent = short ? range(-r.netHigh, -r.netLow, money) : range(r.netLow, r.netHigh, money);
       $('use').textContent = money(r.use);
       $('bill').textContent = money(r.bill);
       $('income').textContent = range(r.incomeLow, r.incomeHigh, money);
       $('covers').textContent = r.coversLow === null ? '-' : range(r.coversLow, r.coversHigh, uses);
-      $('verdict').textContent = r.bill === 0 ? (ko ? 'AI 비용이 0으로 계산됩니다. 토큰 수와 가격을 넣으세요.' : 'The AI cost comes out as zero. Enter tokens and prices.')
-        : r.netLow >= 0 ? (ko ? '단가가 낮아도 광고 수익이 AI 비용보다 많습니다.' : 'Ads cover the AI bill even at the low eCPM.')
-        : r.netHigh >= 0 ? (ko ? '단가에 따라 남을 수도, 모자랄 수도 있습니다.' : 'It depends on the eCPM.') + (v.free ? (ko ? ' 무료 횟수를 줄이는 것부터 해 보세요.' : ' Try fewer free uses first.') : (ko ? ' 답변 길이나 모델을 바꿔 AI 비용을 줄여 보세요.' : ' Try shorter answers or a cheaper model.'))
+      $('verdict').textContent = r.bill === 0 ? (ko ? 'AI 요금이 0원으로 계산됩니다. "AI 요금 바꾸기"를 확인하세요.' : 'The AI cost comes out as zero. Enter tokens and prices.')
+        : r.netLow >= 0 ? (ko ? '광고 금액이 최소일 때도 AI 요금보다 많이 법니다.' : 'Ads cover the AI bill even at the minimum.')
+        : r.netHigh >= 0 ? (ko ? '광고 금액에 따라 남을 수도, 모자랄 수도 있습니다.' : 'It depends on what ads pay.') + (v.free ? (ko ? ' 무료 횟수를 줄이는 것부터 해 보세요.' : ' Try fewer free uses first.') : (ko ? ' 답변 길이나 모델을 바꿔 AI 비용을 줄여 보세요.' : ' Try shorter answers or a cheaper model.'))
         : r.coversHigh < v.perAd ? (ko ? '광고 한 번으로 주는 횟수가 너무 많습니다. 사용자가 늘수록 손해가 커집니다.' : 'Each ad gives away more than it earns. More users means a bigger loss.')
         : (ko ? '무료 사용이 광고 수익보다 많은 비용을 씁니다. 사용자가 늘수록 손해가 커집니다.' : 'Free uses cost more than the ads earn. More users means a bigger loss.');
     };
@@ -115,7 +139,7 @@
         start: ['npx addmememark 를 사용해서 광고를 붙여줘. 내 ID는 아직 없으니 시험용 광고로 해줘.', '{place}', '광고는 한두 곳에서 시작하고, 어디에 왜 넣었는지 쉬운 말로 설명해줘.', '끝나면 npx addmememark doctor 로 점검하고 오류를 모두 고쳐줘.'],
         ids: ['시험용 광고는 이미 나와. 이제 내 진짜 ID로 바꿔줘. ID는 아래에 붙여 넣을게.', '바꾸기 전에 앱 ID(~)와 광고 단위 ID(/)를 바꿔 넣지 않았는지, 모두 같은 계정의 ID인지 확인해줘.', '개발 중에는 계속 시험용 광고가 나오게 유지해줘.', '끝나면 npx addmememark doctor 로 점검하고, 내가 직접 해야 할 일만 순서대로 알려줘.', '', '내 ID: (여기에 붙여 넣기)'],
         broken: ['광고가 안 나와. 코드를 바꾸기 전에 원인부터 찾아줘.', 'npx addmememark doctor 를 실행하고, 앱을 켰을 때의 광고 요청 기록(로그)을 확인해줘.', '계정 승인을 기다리면 되는 문제인지, 코드를 고쳐야 하는 문제인지 구분해서 쉬운 말로 설명해줘.', '확실한 원인을 찾았을 때만 고쳐줘.'],
-        release: ['스토어에 올리기 전에 마지막 점검을 해줘.', 'npx addmememark doctor 와 npx addmememark status 를 실행해줘.', '출시용으로 빌드해서 실제로 켜지는지 확인하는 방법을 알려줘.', '비밀 키나 비밀번호가 코드에 들어 있지 않은지도 확인해줘. 찾으면 값은 화면에 그대로 보여주지 말고 위치만 알려줘.']
+        release: ['스토어에 올리기 전에 마지막 점검을 해줘.', 'npx addmememark doctor 를 실행해서 error는 모두 고치고, warn은 코드를 확인한 뒤 판단해줘.', 'npx addmememark status 로 내가 할 일도 알려줘.', '출시용으로 빌드해서 실제로 켜지는지 확인하는 방법을 알려줘.', '비밀 키나 비밀번호가 코드에 들어 있지 않은지도 확인해줘. 찾으면 값은 화면에 그대로 보여주지 말고 위치만 알려줘.']
       }
     } : {
       platform: { unknown: 'First find out whether this project is an Expo app, a Flutter app or a website, and tell me.', expo: 'This project is an Expo app.', flutter: 'This project is a Flutter app.', web: 'This project is a website.' },
@@ -126,7 +150,7 @@
         start: ['Use npx addmememark to add ads. I do not have my own IDs yet, so use test ads.', '{place}', 'Start with one or two places, and explain in plain words where you put them and why.', 'When you are done, run npx addmememark doctor and fix every error.'],
         ids: ['Test ads already work. Now switch to my real IDs, which I paste below.', 'First check that app IDs (~) and ad unit IDs (/) are not swapped, and that they all belong to the same account.', 'Keep showing test ads during development.', 'When you are done, run npx addmememark doctor and list only the steps I have to do myself, in order.', '', 'My IDs: (paste here)'],
         broken: ['Ads are not showing. Find the cause before you change any code.', 'Run npx addmememark doctor and look at the ad request log from when the app starts.', 'Tell me in plain words whether I only need to wait for account approval or the code needs a fix.', 'Change the code only when you are sure of the cause.'],
-        release: ['Do a final check before I publish.', 'Run npx addmememark doctor and npx addmememark status.', 'Show me how to make a release build and check that it really opens.', 'Also check that no secret keys or passwords are in the code. If you find any, tell me where they are without printing the values.']
+        release: ['Do a final check before I publish.', 'Run npx addmememark doctor. Fix every error, and look at the code before you decide on each warn.', 'Run npx addmememark status and tell me what I have to do.', 'Show me how to make a release build and check that it really opens.', 'Also check that no secret keys or passwords are in the code. If you find any, tell me where they are without printing the values.']
       }
     };
     var draw = function () {
@@ -169,6 +193,49 @@
     draw();
   }
 
+  function storeTool() {
+    var FIELD = ko ? { name: '앱 이름', short: '간단한 설명', subtitle: '부제', keywords: '키워드', full: '자세한 설명' } : { name: 'App name', short: 'Short description', subtitle: 'Subtitle', keywords: 'Keywords', full: 'Full description' };
+    var ISSUE = ko ? {
+      emoji: ['앱 이름에 이모티콘이 있습니다', 'Google Play에서 허용하지 않습니다.'], symbols: ['앱 이름에 꾸미는 특수문자가 있습니다', '반복하거나 의미 없는 기호는 빼세요.'],
+      caps: ['앱 이름에 모두 대문자인 단어가 있습니다', '브랜드 이름이 아니라면 첫 글자만 대문자로 쓰세요.'], rank: ['순위나 인기를 나타내는 말일 수 있습니다', '앱 이름에서는 빼는 것이 안전합니다.'],
+      price: ['가격이나 행사를 알리는 말일 수 있습니다', '앱 이름에서는 빼는 것이 안전합니다.'], 'keyword-spaces': ['키워드의 쉼표 뒤에 빈칸이 있습니다', '빈칸도 1바이트입니다. 지우면 키워드를 더 넣을 수 있습니다.'],
+      'keyword-twice': ['같은 키워드가 두 번 있습니다', '하나만 남기세요.'], 'keyword-in-name': ['앱 이름에 있는 말이 키워드에도 있습니다', '앱 이름은 이미 검색됩니다. 다른 말을 넣으세요.']
+    } : {
+      emoji: ['The app name has an emoji', 'Google Play does not allow them.'], symbols: ['The app name has decorative symbols', 'Remove symbols that are repeated or have no meaning.'],
+      caps: ['The app name has a word in all capitals', 'Unless it is your brand name, capitalize only the first letter.'], rank: ['This may claim a rank or popularity', 'It is safer to leave it out of the app name.'],
+      price: ['This may mention a price or promotion', 'It is safer to leave it out of the app name.'], 'keyword-spaces': ['There are spaces after commas in the keywords', 'Each one takes a byte. Remove them to fit more keywords.'],
+      'keyword-twice': ['A keyword appears twice', 'Keep only one.'], 'keyword-in-name': ['A keyword is already in the app name', 'The name is searched anyway. Use a different word.']
+    };
+    var draw = function () {
+      var v = {};
+      Object.keys(FIELD).forEach(function (k) { v[k] = $('s-' + k).value; });
+      var r = storeText(v), over = false, any = false;
+      $('s-counts').textContent = '';
+      r.counts.forEach(function (c) {
+        var row = doc.createElement('div'), a = doc.createElement('span'), b = doc.createElement('span'), bar = doc.createElement('div'), fill = doc.createElement('i');
+        var bad = c.used > c.max;
+        over = over || bad; any = any || c.used > 0;
+        row.className = 'row' + (bad ? ' over' : ''); bar.className = 'bar';
+        a.textContent = FIELD[c.id];
+        b.textContent = c.used + ' / ' + c.max + (c.bytes ? (ko ? '바이트' : ' bytes') : (ko ? '자' : '')) + (bad ? (ko ? ', ' + (c.used - c.max) + ' 넘음' : ', ' + (c.used - c.max) + ' over') : '');
+        fill.style.width = Math.min(100, c.used / c.max * 100) + '%';
+        row.appendChild(a); row.appendChild(b); bar.appendChild(fill);
+        $('s-counts').appendChild(row); $('s-counts').appendChild(bar);
+      });
+      $('s-issues').textContent = '';
+      r.issues.forEach(function (id) {
+        var li = doc.createElement('li');
+        ['strong', 'span'].forEach(function (tag, i) { var e = doc.createElement(tag); e.textContent = ISSUE[id][i]; li.appendChild(e); });
+        $('s-issues').appendChild(li);
+      });
+      $('s-ok').textContent = !any ? (ko ? '문구를 넣으면 바로 확인합니다.' : 'Enter some text to check it.') : over || r.issues.length ? '' : (ko ? '글자 수와 표현에서 걸리는 것을 찾지 못했습니다.' : 'No length or wording problems found.');
+    };
+    $('store').addEventListener('input', draw);
+    $('store').addEventListener('submit', function (e) { e.preventDefault(); });
+    draw();
+  }
+
+  if ($('store')) storeTool();
   if ($('ids')) idCheck();
   if ($('cost')) costTool();
   if ($('maker')) promptTool();

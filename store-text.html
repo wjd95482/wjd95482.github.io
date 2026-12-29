@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>스토어 등록 문구 검사 | addmememark</title>
+<meta name="description" content="앱 이름과 설명이 Google Play와 App Store의 글자 수를 넘는지, 앱 이름에 문제가 될 말이 있는지 바로 확인합니다.">
+<meta property="og:title" content="스토어 등록 문구 검사">
+<meta property="og:description" content="앱 이름과 설명이 Google Play와 App Store의 글자 수를 넘는지, 앱 이름에 문제가 될 말이 있는지 바로 확인합니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="addmememark">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://wjd95482.github.io/store-text.html">
+<meta property="og:image" content="https://wjd95482.github.io/og-ko.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://wjd95482.github.io/store-text.html">
+<link rel="alternate" hreflang="ko" href="https://wjd95482.github.io/store-text.html">
+<link rel="alternate" hreflang="en" href="https://wjd95482.github.io/en/store-text.html">
+<link rel="alternate" hreflang="x-default" href="https://wjd95482.github.io/en/store-text.html">
+<meta name="google-site-verification" content="fqQNrzh_2igFyqGwKCjycuJxX19uQwk0haekxJShWyI">
+<meta name="naver-site-verification" content="a4c11954b4ca4b0db31f741d1528f88666fd5a19">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="index.html">addmememark</a><form id="search" role="search"><input type="search" aria-label="검색" placeholder="검색 (예: 광고 안 나옴, 튕김)" autocomplete="off" enterkeyhint="go"><div class="results" hidden></div><span role="status" class="sr"></span></form><nav><a class="wide" href="calculator.html">계산기</a><a href="index.html#tools">도구</a><a href="index.html#guides">안내 글</a><a class="wide" href="about.html">소개</a><a href="en/store-text.html" hreflang="en" lang="en">English</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<h1>이 문구, 스토어에 올려도 될까?</h1>
+<p>앱 이름과 설명을 붙여 넣으면 글자 수와 자주 걸리는 표현을 바로 확인합니다. 내용은 브라우저 안에서만 확인하며 어디에도 보내지 않습니다.</p>
+<form class="tool" id="store">
+<div class="in">
+<label for="s-name">앱 이름</label><input id="s-name" autocomplete="off">
+<div class="gap"><label for="s-short">간단한 설명 (Google Play)</label><input id="s-short" autocomplete="off"></div>
+<div class="gap"><label for="s-subtitle">부제 (App Store)</label><input id="s-subtitle" autocomplete="off"></div>
+<div class="gap"><label for="s-keywords">키워드 (App Store, 쉼표로 구분)</label><input id="s-keywords" autocomplete="off"></div>
+<div class="gap"><label for="s-full">자세한 설명 (두 스토어 공통)</label><textarea id="s-full"></textarea></div>
+</div>
+<div class="out"><div id="s-counts"></div><div aria-live="polite"><ul class="ids" id="s-issues"></ul><p id="s-ok"></p></div></div>
+</form>
+</div></section>
+<div class="wrap"><article>
+<h2 id="s1">스토어별 글자 수 기준</h2>
+<div class="scroll"><table><thead><tr><th>항목</th><th>Google Play</th><th>App Store</th></tr></thead><tbody><tr><td>앱 이름</td><td>30자</td><td>2자 이상 30자</td></tr><tr><td>한 줄 소개</td><td>간단한 설명 80자</td><td>부제 30자</td></tr><tr><td>키워드</td><td>칸이 없음</td><td>100바이트</td></tr><tr><td>자세한 설명</td><td>4,000자</td><td>4,000자</td></tr></tbody></table></div>
+<h2 id="s2">한글 키워드는 금방 찹니다</h2>
+<p>App Store의 키워드 칸은 글자 수가 아니라 <strong>바이트</strong>로 안내되어 있습니다. 영문은 한 글자가 1바이트, 한글은 3바이트라서 한글만 쓰면 쉼표를 빼고도 33자 정도입니다. 앱 이름과 회사 이름은 이미 검색되므로 키워드에 다시 넣지 않아도 됩니다.</p>
+<div class="ad" data-addmememark="default"></div>
+<h2 id="s3">앱 이름에 넣으면 안 되는 말</h2>
+<p>Google Play는 앱 이름에 다음 내용을 넣지 말라고 안내합니다.</p>
+<ul><li>이모티콘, 의미 없이 반복한 특수문자</li><li>브랜드 이름이 아닌데 모두 대문자로 쓴 영어</li><li>"1위", "인기"처럼 순위나 성과를 나타내는 말</li><li>"할인", "기간 한정 무료"처럼 가격이나 행사를 알리는 말</li></ul>
+<p>자세한 설명에서도 같은 키워드를 되풀이하거나, 누가 쓴 것인지 알 수 없는 사용자 후기를 넣으면 안 됩니다.</p>
+<h2 id="s4">이 검사의 한계</h2>
+<p>정해진 표현만 찾습니다. 표시가 없어도 심사에서 거절될 수 있고, 표시된 말이 앱의 진짜 이름이라면 괜찮을 수도 있습니다. 다른 앱이나 회사의 이름을 썼는지는 직접 확인하세요.</p>
+<h2 id="s5">출처</h2><ul><li><a href="https://support.google.com/googleplay/android-developer/answer/9859152?hl=ko">앱 만들기 및 설정 (Play Console 고객센터)</a></li><li><a href="https://support.google.com/googleplay/android-developer/answer/9898842?hl=ko">메타데이터 정책 (Play Console 고객센터)</a></li><li><a href="https://developer.apple.com/help/app-store-connect/reference/app-information/app-information/">앱 정보 (Apple, 영문)</a></li><li><a href="https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/">버전 정보 (Apple, 영문)</a></li></ul>
+</article></div>
+<script src="tools.js"></script>
+
+</main>
+<footer><div class="wrap">구글과 관련 없는 개인 운영 사이트입니다. AdMob과 AdSense는 Google LLC의 상표입니다.<br><a href="about.html">소개와 문의</a> · <a href="privacy.html">개인정보처리방침</a></div></footer>
+<script src="search.js" defer></script>
+  <script src="addmememark/ads.js" defer></script>
+</body>
+</html>

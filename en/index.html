@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>App ad revenue calculator | App Ad Calculator</title>
-<meta name="description" content="Work out the monthly ad revenue of your app from its daily users, or work backwards to the users you need for a goal.">
-<meta property="og:title" content="App ad revenue calculator">
-<meta property="og:description" content="Work out the monthly ad revenue of your app from its daily users, or work backwards to the users you need for a goal.">
+<title>Add ads to your app with one request to your AI | addmememark</title>
+<meta name="description" content="addmememark is a free tool that lets your AI add ads to an app or website and check the setup. It guides you from test ads to your first payout.">
+<meta property="og:title" content="Add ads to your app with one request to your AI">
+<meta property="og:description" content="addmememark is a free tool that lets your AI add ads to an app or website and check the setup. It guides you from test ads to your first payout.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="App Ad Calculator">
+<meta property="og:site_name" content="addmememark">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://wjd95482.github.io/en/">
 <meta property="og:image" content="https://wjd95482.github.io/og-en.png">
@@ -23,47 +23,57 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><div class="wrap"><a href="index.html">App Ad Calculator</a><a href="index.html#tools">Tools</a><a href="index.html#guides">Guides</a><a href="about.html">About</a><a href="../index.html" hreflang="ko" lang="ko">한국어</a></div></header>
+<header><div class="wrap"><a class="brand" href="index.html">addmememark</a><form id="search" role="search"><input type="search" aria-label="Search" placeholder="Search (Try: no ads, crash)" autocomplete="off" enterkeyhint="go"><div class="results" hidden></div><span role="status" class="sr"></span></form><nav><a class="wide" href="calculator.html">Calculator</a><a href="index.html#tools">Tools</a><a href="index.html#guides">Guides</a><a class="wide" href="about.html">About</a><a href="../index.html" hreflang="ko" lang="ko">한국어</a></nav></div></header>
 <main>
 <section class="hero"><div class="wrap">
-<h1>How much could your app earn from ads?</h1>
-<p>Enter your daily users and how many ads each one sees. You get an estimated monthly revenue and the number of users your goal takes. Nothing you enter is sent anywhere.</p>
-<form class="tool" id="calc">
-<div class="in">
-<div class="two"><div><label for="users">Daily users</label><input id="users" type="number" min="0" inputmode="numeric" value="1000"></div>
-<div><label for="goal">Monthly goal ($)</label><input id="goal" type="number" min="0" step="any" inputmode="decimal" value="300"></div></div>
-<fieldset><legend>Banner</legend><div class="three"><div><label for="banner-views">Views per user per day</label><input id="banner-views" type="number" min="0" step="any" value="5"></div><div><label for="banner-low">Low eCPM</label><input id="banner-low" type="number" min="0" step="any" value="0.1"></div><div><label for="banner-high">High eCPM</label><input id="banner-high" type="number" min="0" step="any" value="0.5"></div></div></fieldset>
-<fieldset><legend>Interstitial</legend><div class="three"><div><label for="inter-views">Views per user per day</label><input id="inter-views" type="number" min="0" step="any" value="1"></div><div><label for="inter-low">Low eCPM</label><input id="inter-low" type="number" min="0" step="any" value="1"></div><div><label for="inter-high">High eCPM</label><input id="inter-high" type="number" min="0" step="any" value="4"></div></div></fieldset>
-<fieldset><legend>Rewarded</legend><div class="three"><div><label for="reward-views">Views per user per day</label><input id="reward-views" type="number" min="0" step="any" value="0.3"></div><div><label for="reward-low">Low eCPM</label><input id="reward-low" type="number" min="0" step="any" value="2"></div><div><label for="reward-high">High eCPM</label><input id="reward-high" type="number" min="0" step="any" value="8"></div></div></fieldset>
-<p class="note">eCPM is the revenue per 1,000 ad views, in US dollars. The numbers filled in at the start <strong>only show how the calculation works. They are not averages or market rates.</strong> If you already run ads, use the eCPM from your AdMob report.</p>
+<h1>Add ads to your app with one request to your AI</h1>
+<p>addmememark is a free tool that helps your AI add ads to your app properly, then checks the result.</p>
+<div class="tool">
+<div class="in"><div class="note">Paste this into the AI you use</div><pre class="request"><code id="ask">Use npx addmememark to add ads to my app.
+Show me test ads first, and explain where you put them and why.</code></pre>
+<div class="actions"><button type="button" data-copy="ask">Copy the request</button><a href="addmememark.html">Learn more</a></div>
+<p class="note">Works in AI tools such as Claude Code, Cursor and Codex.</p></div>
+<div class="out"><ol class="steps"><li><b>Paste it</b><span>Your AI looks at the app and puts ads where they fit.</span></li><li><b>Check the test ads</b><span>See them in your own app before you sign up with Google.</span></li><li><b>Switch to your ads</b><span>Sign up, give your IDs to the AI, and it swaps them in.</span></li></ol></div>
 </div>
-<div class="out" aria-live="polite">
-<p id="error" hidden>A low eCPM is higher than its high eCPM.</p>
-<div class="note">Estimated monthly revenue</div><p class="big" id="result">-</p>
-<div class="row"><span>Banner</span><span id="banner-sum"></span></div><div class="bar"><i id="banner-bar"></i></div>
-<div class="row"><span>Interstitial</span><span id="inter-sum"></span></div><div class="bar"><i id="inter-bar"></i></div>
-<div class="row"><span>Rewarded</span><span id="reward-sum"></span></div><div class="bar"><i id="reward-bar"></i></div>
-<dl><dt>Daily users needed for your goal</dt><dd id="need">-</dd><dt>Time to the first $100 payout threshold</dt><dd id="payout">-</dd></dl>
-<p class="note">This is an estimate, not a promise of revenue.</p>
-</div>
-</form>
 </div></section>
 <div class="wrap">
-<h2>How the calculation works</h2>
-<p>Monthly revenue = daily users × ads per user per day × 30 days ÷ 1,000 × eCPM. For example, if 1,000 people a day each see one interstitial and the eCPM is $2, that is 30,000 views a month and $60.</p>
-<p>eCPM varies a lot by country, season, app category and ad format. That is why you enter a low and a high value and get a range instead of a single number. Before launch, it is safer to plan with the low value only.</p>
-<div class="ad" data-addmememark="default"></div>
-<h2>More users or more ads: which comes first?</h2>
-<p>In the calculator, doubling either one doubles the result. Real apps behave differently: more ads make some people leave, so your user count drops. Build an app people come back to first. Then start with ads in one or two places, and add more only while time spent in the app holds up.</p>
-<h2 id="tools">More tools</h2>
-<ul class="list"><li><a href="addmememark.html">addmememark: a free tool that adds ads</a><span>A free tool that adds ads to Expo and Flutter apps and websites, and checks the setup. You can hand it to your AI in one sentence.</span></li><li><a href="ai-cost.html">Can ads pay for your AI costs?</a><span>Compare the monthly AI bill of your app with its rewarded ad revenue, and see how many AI uses one ad can cover.</span></li><li><a href="id-check.html">Ad ID checker and app-ads.txt generator</a><span>Paste AdMob or AdSense IDs to see what each one is and where it goes, and get your app-ads.txt line.</span></li><li><a href="prompt-maker.html">Prompt maker for adding ads</a><span>Pick your type of app and the step you are on, and get a prompt you can paste into your AI tool.</span></li><li><a href="launch-checklist.html">Launch checklist for apps built with AI</a><span>A pre-launch checklist that shows only the items your app needs. Your progress is saved only in your browser.</span></li></ul>
+<h2 id="s1">What addmememark does</h2>
+<div class="does"><div><h3>Protects your account</h3><p>Only test ads show during development, which lowers the risk of a suspension for tapping your own ads.</p></div><div><h3>Finds what is missing</h3><p>It checks for wrong IDs, causes of crashes and broken ad rules.</p></div><div><h3>Tells you what is next</h3><p>See what is done and what is left on the way to your first revenue.</p></div></div>
+<p>There is no fee, and all ad revenue goes to your own Google account. It supports Expo apps, Flutter apps and websites.</p>
+<h2 id="calculator">How much could ads bring in?</h2>
+<p>Answer two questions to see an estimate for one month.</p>
+<form class="tool framed" id="calc">
+<div class="in">
+<div class="ask"><label for="users">How many people use your app each day?</label><input id="users" type="number" min="0" inputmode="numeric" value="1000"><small id="users-hint"></small></div>
+<fieldset class="ask"><legend>Which ads will you show?</legend><p class="note">Add about how many times one person sees them in a day.</p>
+<div class="adrow"><label><input type="checkbox" id="banner-on" data-low="0.1" data-high="0.5" checked><span>A small ad at the bottom<small>Banner</small></span></label><span class="times"> <input id="banner-views" type="number" min="0" step="any" value="5" aria-label="Times one person sees it in a day: Banner"> times a day</span></div>
+<div class="adrow"><label><input type="checkbox" id="inter-on" data-low="1" data-high="4" checked><span>An ad that fills the screen<small>Interstitial</small></span></label><span class="times"> <input id="inter-views" type="number" min="0" step="any" value="1" aria-label="Times one person sees it in a day: Interstitial"> times a day</span></div>
+<div class="adrow"><label><input type="checkbox" id="reward-on" data-low="2" data-high="8"><span>An ad people watch for a reward<small>Rewarded</small></span></label><span class="times"> <input id="reward-views" type="number" min="0" step="any" value="1" aria-label="Times one person sees it in a day: Rewarded"> times a day</span></div>
+</fieldset>
+</div>
+<div class="out" aria-live="polite">
+<p id="error" hidden>The minimum ad pay is higher than the maximum. Check the two amounts.</p>
+<div class="note">Estimated revenue per month</div><p class="big" id="result">-</p>
+<div id="banner-row"><div class="row"><span>Banner</span><span id="banner-sum"></span></div><div class="bar"><i id="banner-bar"></i></div></div>
+<div id="inter-row"><div class="row"><span>Interstitial</span><span id="inter-sum"></span></div><div class="bar"><i id="inter-bar"></i></div></div>
+<div id="reward-row"><div class="row"><span>Rewarded</span><span id="reward-sum"></span></div><div class="bar"><i id="reward-bar"></i></div></div>
+<p class="note">Worked out with example amounts. Real revenue will differ.</p>
+<a class="button" id="detail" href="calculator.html">Open the detailed calculator</a>
+</div>
+</form>
+<h2 id="tools">Free tools</h2>
+<div class="tiles"><a href="calculator.html"><b>Ad revenue calculator</b><span>Estimate a month of revenue and check a goal</span></a><a href="ai-cost.html"><b>AI cost calculator</b><span>See whether ads can cover your AI bill</span></a><a href="id-check.html"><b>Ad ID checker</b><span>Find out what an ID is and where it goes</span></a><a href="store-text.html"><b>Store text checker</b><span>Check the length of your app name and descriptions</span></a><a href="prompt-maker.html"><b>Prompt maker</b><span>Get a prompt to paste into your AI tool</span></a><a href="launch-checklist.html"><b>Launch checklist</b><span>Tick off only what your app needs</span></a></div>
 <h2 id="guides">Guides</h2>
-<ul class="list"><li><a href="ai-app-ads.html">How to add ads to an app you built with AI</a><span>Every step from test ads to your first payout, in order, with no coding knowledge needed.</span></li><li><a href="admob-ids.html">How to join AdMob and find your IDs</a><span>The difference between app IDs and ad unit IDs, what to decide before you sign up, and how long account review takes.</span></li><li><a href="ads-not-showing.html">What to check when ads do not show</a><span>If test ads appear but real ads do not, often nothing is broken and you only need to wait.</span></li><li><a href="ad-placement.html">Where should ads go in your app?</a><span>Good places for banner, interstitial and rewarded ads by type of app, and the places that put your account at risk.</span></li><li><a href="app-ads-txt.html">What is app-ads.txt, and where do you put it?</a><span>How to upload this one-line file to your developer website, and what to do if you do not have a website.</span></li><li><a href="adsense-approval.html">Getting an AI-built website ready for AdSense approval</a><span>Why the ID goes on the site before you request a review, and how to check each reason for rejection.</span></li><li><a href="release-crash.html">When only the release version of your app crashes at launch</a><span>If your app crashes only in release builds after you add ads, code shrinking may have removed something the ads need.</span></li><li><a href="play-testing.html">Google Play's 12 testers for 14 days: how to prepare</a><span>The closed testing requirement for a first app from a personal developer account, step by step.</span></li><li><a href="invalid-clicks.html">I clicked my own ad: what to do about invalid clicks</a><span>What counts as invalid traffic, what to do after an accidental click, and habits that protect your account.</span></li><li><a href="consent-message.html">How to create an ad consent message for European users</a><span>Why apps made anywhere may need one, and the steps to publish it in AdMob.</span></li><li><a href="api-key-safety.html">Why you should never put an AI API key in your app</a><span>How to prevent the key leaks that often happen in apps built with AI, and what to do if yours is already out.</span></li></ul>
+<p>Pick a guide for the step you are on.</p>
+<div class="stages"><section><h3>Adding ads</h3><ul class="titles"><li><a href="ai-app-ads.html">How to add ads to an app you built with AI</a></li><li><a href="admob-ids.html">How to join AdMob and find your IDs</a></li><li><a href="ad-placement.html">Where should ads go in your app?</a></li></ul></section><section><h3>Launch and approval</h3><ul class="titles"><li><a href="play-testing.html">Google Play's 12 testers for 14 days: how to prepare</a></li><li><a href="app-ads-txt.html">What is app-ads.txt, and where do you put it?</a></li><li><a href="adsense-approval.html">Getting an AI-built website ready for AdSense approval</a></li><li><a href="consent-message.html">How to create an ad consent message for European users</a></li></ul></section><section><h3>When something goes wrong</h3><ul class="titles"><li><a href="ads-not-showing.html">What to check when ads do not show</a></li><li><a href="release-crash.html">When only the release version of your app crashes at launch</a></li><li><a href="invalid-clicks.html">I clicked my own ad: what to do about invalid clicks</a></li><li><a href="api-key-safety.html">Why you should never put an AI API key in your app</a></li></ul></section></div>
+<div class="ad" data-addmememark="default"></div>
 </div>
 <script src="../calc.js"></script>
+<script src="../tools.js"></script>
 
 </main>
 <footer><div class="wrap">Run by an individual, not affiliated with Google. AdMob and AdSense are trademarks of Google LLC.<br><a href="about.html">About and contact</a> · <a href="privacy.html">Privacy policy</a></div></footer>
+<script src="../search.js" defer></script>
   <script src="../addmememark/ads.js" defer></script>
 </body>
 </html>

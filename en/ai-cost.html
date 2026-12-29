@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Can ads pay for your AI costs? | App Ad Calculator</title>
+<title>Can ads pay for your AI costs? | addmememark</title>
 <meta name="description" content="Compare the monthly AI bill of your app with its rewarded ad revenue, and see how many AI uses one ad can cover.">
 <meta property="og:title" content="Can ads pay for your AI costs?">
 <meta property="og:description" content="Compare the monthly AI bill of your app with its rewarded ad revenue, and see how many AI uses one ad can cover.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="App Ad Calculator">
+<meta property="og:site_name" content="addmememark">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://wjd95482.github.io/en/ai-cost.html">
 <meta property="og:image" content="https://wjd95482.github.io/og-en.png">
@@ -23,46 +23,56 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><div class="wrap"><a href="index.html">App Ad Calculator</a><a href="index.html#tools">Tools</a><a href="index.html#guides">Guides</a><a href="about.html">About</a><a href="../ai-cost.html" hreflang="ko" lang="ko">한국어</a></div></header>
+<header><div class="wrap"><a class="brand" href="index.html">addmememark</a><form id="search" role="search"><input type="search" aria-label="Search" placeholder="Search (Try: no ads, crash)" autocomplete="off" enterkeyhint="go"><div class="results" hidden></div><span role="status" class="sr"></span></form><nav><a class="wide" href="calculator.html">Calculator</a><a href="index.html#tools">Tools</a><a href="index.html#guides">Guides</a><a class="wide" href="about.html">About</a><a href="../ai-cost.html" hreflang="ko" lang="ko">한국어</a></nav></div></header>
 <main>
 <section class="hero"><div class="wrap">
 <h1>Can ads pay for your AI costs?</h1>
 <p>Every AI call in your app costs money. Check how many uses you can give away per ad without losing money. Nothing you enter is sent anywhere.</p>
 <form class="tool" id="cost">
 <div class="in">
-<fieldset style="margin-top:0"><legend>One AI use</legend><div class="two"><div><label for="tokens-in">Input tokens</label><input id="tokens-in" type="number" min="0" step="any" value="1000"></div><div><label for="tokens-out">Output tokens</label><input id="tokens-out" type="number" min="0" step="any" value="500"></div><div><label for="price-in">Input price ($ per 1M)</label><input id="price-in" type="number" min="0" step="any" value="1"></div><div><label for="price-out">Output price ($ per 1M)</label><input id="price-out" type="number" min="0" step="any" value="5"></div></div></fieldset>
-<fieldset><legend>Users</legend><div class="two"><div><label for="users">Daily users</label><input id="users" type="number" min="0" value="1000"></div><div><label for="free">Free uses per user per day</label><input id="free" type="number" min="0" step="any" value="1"></div></div></fieldset>
-<fieldset><legend>Rewarded ads</legend><div class="two"><div><label for="ads">Ads per user per day</label><input id="ads" type="number" min="0" step="any" value="0.5"></div><div><label for="per-ad">Uses given per ad</label><input id="per-ad" type="number" min="0" step="any" value="1"></div><div><label for="low">Low eCPM ($)</label><input id="low" type="number" min="0" step="any" value="2"></div><div><label for="high">High eCPM ($)</label><input id="high" type="number" min="0" step="any" value="8"></div></div></fieldset>
-<p class="note">The numbers filled in at the start <strong>only show how the calculation works. They are not real prices or market rates.</strong> Take AI prices from your provider's price list, and eCPM (revenue per 1,000 ad views) from your AdMob report.</p>
+<div class="ask"><label for="users">How many people use your app each day?</label><input id="users" type="number" min="0" inputmode="numeric" value="1000"></div>
+<div class="ask"><label for="free">How many free AI uses does each person get a day?</label><input id="free" type="number" min="0" step="any" value="1"></div>
+<div class="ask"><label for="per-ad">How many more uses does watching one ad give?</label><input id="per-ad" type="number" min="0" step="any" value="1"></div>
+<div class="ask"><label for="watch">Out of 100 users, how many will watch an ad?</label><input id="watch" type="number" min="0" step="any" value="50"><small>This assumes one ad per person a day.</small></div>
+<p class="note">The AI price and what ads pay are <strong>only examples to show the calculation, not real prices or market rates.</strong> Change them below to match your app.</p>
+<details><summary>Change the AI price</summary>
+<p class="note">AI services count text in units called tokens and charge for them. Your provider lists its prices. If you do not know your token counts, see the section below.</p>
+<div class="two"><div><label for="tokens-in">Tokens sent per use</label><input id="tokens-in" type="number" min="0" step="any" value="1000"></div><div><label for="tokens-out">Tokens received per use</label><input id="tokens-out" type="number" min="0" step="any" value="500"></div><div><label for="price-in">Price of 1M sent tokens ($)</label><input id="price-in" type="number" min="0" step="any" value="1"></div><div><label for="price-out">Price of 1M received tokens ($)</label><input id="price-out" type="number" min="0" step="any" value="5"></div></div>
+</details>
+<details id="prices"><summary>Change what ads pay</summary>
+<p class="note">This is what Google pays you for every 1,000 rewarded ads shown. Your AdMob report calls it "eCPM".</p>
+<div class="two"><div><label for="low">Minimum ad pay ($)</label><input id="low" type="number" min="0" step="any" value="2"></div><div><label for="high">Maximum ad pay ($)</label><input id="high" type="number" min="0" step="any" value="8"></div></div>
+</details>
 </div>
 <div class="out" aria-live="polite">
-<p id="error" hidden>The low eCPM is higher than the high eCPM.</p>
-<div class="note">Left over each month</div><p class="big" id="net">-</p>
+<p id="error" hidden>The minimum ad pay is higher than the maximum. Check the two amounts.</p>
+<div class="note" id="net-label">Left over each month (estimate)</div><p class="big" id="net">-</p>
 <p id="verdict"></p>
-<dl><dt>Cost of one AI use</dt><dd id="use">-</dd><dt>AI uses covered by one ad</dt><dd id="covers">-</dd><dt>Monthly AI bill</dt><dd id="bill">-</dd><dt>Monthly ad revenue</dt><dd id="income">-</dd></dl>
+<dl><dt>AI bill for a month</dt><dd id="bill">-</dd><dt>Ad revenue for a month</dt><dd id="income">-</dd><dt>Cost of one AI use</dt><dd id="use">-</dd><dt>AI uses covered by one ad</dt><dd id="covers">-</dd></dl>
 <p class="note">This is an estimate, not a promise of revenue. Server costs and taxes are not included.</p>
 </div>
 </form>
 </div></section>
 <div class="wrap"><article>
-<h2>Why calculate this first?</h2>
+<h2 id="s1">Why calculate this first?</h2>
 <p>In most apps, costs grow only a little as users grow. An app with AI features is different. Each use costs money, so if you lose money on one person, <strong>more users means a bigger loss.</strong></p>
-<h2>If you do not know your token counts</h2>
+<h2 id="s2">If you do not know your token counts</h2>
 <p>Tokens are the units AI uses to count text. Ask your AI:</p>
 <pre><code>How many input and output tokens does one AI call
 in this app use on average? Use the usage numbers
 from real responses, not a guess.</code></pre>
 <p>Most AI services return the number of tokens used with each response. Those numbers are more accurate than an estimate. Chat apps that send the whole conversation every time use more and more input tokens as the chat gets longer.</p>
 <div class="ad" data-addmememark="default"></div>
-<h2>If ads do not cover it, cut costs in this order</h2>
+<h2 id="s3">If ads do not cover it, cut costs in this order</h2>
 <ol><li><strong>Give fewer free uses.</strong> These cost money with no ad behind them, so this has the most direct effect.</li><li><strong>Limit the length of answers.</strong> Output tokens often cost more than input tokens.</li><li><strong>Try a cheaper model.</strong> It may be good enough for simple sorting or short summaries.</li><li><strong>Save answers to repeated questions and reuse them.</strong></li><li><strong>Set a daily maximum.</strong> Then one heavy user cannot push your costs past a set line.</li></ol>
-<h2>Do this in any case</h2>
+<h2 id="s4">Do this in any case</h2>
 <p>Set a monthly spending limit with your AI provider. Alerts alone do not stop usage. And never put your AI key inside the app: <a href="api-key-safety.html">the API key guide</a> explains why.</p>
 </article></div>
 <script src="../tools.js"></script>
 
 </main>
 <footer><div class="wrap">Run by an individual, not affiliated with Google. AdMob and AdSense are trademarks of Google LLC.<br><a href="about.html">About and contact</a> · <a href="privacy.html">Privacy policy</a></div></footer>
+<script src="../search.js" defer></script>
   <script src="../addmememark/ads.js" defer></script>
 </body>
 </html>

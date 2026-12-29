@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Where should ads go in your app? | App Ad Calculator</title>
+<title>Where should ads go in your app? | addmememark</title>
 <meta name="description" content="Good places for banner, interstitial and rewarded ads by type of app, and the places that put your account at risk.">
 <meta property="og:title" content="Where should ads go in your app?">
 <meta property="og:description" content="Good places for banner, interstitial and rewarded ads by type of app, and the places that put your account at risk.">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="App Ad Calculator">
+<meta property="og:site_name" content="addmememark">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://wjd95482.github.io/en/ad-placement.html">
 <meta property="og:image" content="https://wjd95482.github.io/og-en.png">
@@ -23,28 +23,29 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><div class="wrap"><a href="index.html">App Ad Calculator</a><a href="index.html#tools">Tools</a><a href="index.html#guides">Guides</a><a href="about.html">About</a><a href="../ad-placement.html" hreflang="ko" lang="ko">한국어</a></div></header>
+<header><div class="wrap"><a class="brand" href="index.html">addmememark</a><form id="search" role="search"><input type="search" aria-label="Search" placeholder="Search (Try: no ads, crash)" autocomplete="off" enterkeyhint="go"><div class="results" hidden></div><span role="status" class="sr"></span></form><nav><a class="wide" href="calculator.html">Calculator</a><a href="index.html#tools">Tools</a><a href="index.html#guides">Guides</a><a class="wide" href="about.html">About</a><a href="../ad-placement.html" hreflang="ko" lang="ko">한국어</a></nav></div></header>
 <main>
-<div class="wrap"><article><h1>Where should ads go in your app?</h1>
+<div class="wrap guide"><article><p class="crumb"><a href="index.html#guides">Guides</a> › Adding ads</p><h1>Where should ads go in your app?</h1>
 <p class="date">Last checked <time datetime="2026-12-28">2026-12-28</time></p>
 <div class="answer"><p>Put interstitials <strong>after something is finished</strong>, banners <strong>on screens where people stay, away from buttons</strong>, and rewarded ads <strong>at the moment users want more</strong>.</p></div>
-<h2>The three types of ads</h2>
+<h2 id="s1">The three types of ads</h2>
 <div class="scroll"><table><thead><tr><th>Type</th><th>What it looks like</th><th>Where it fits</th></tr></thead><tbody><tr><td>Banner</td><td>A strip at the top or bottom</td><td>Lists and reading screens</td></tr><tr><td>Interstitial</td><td>The full screen</td><td>After a level or a task is done</td></tr><tr><td>Rewarded</td><td>A video the user chooses to watch</td><td>Coins, hints, extra uses</td></tr></tbody></table></div>
-<h2>Where to start, by type of app</h2>
+<h2 id="s2">Where to start, by type of app</h2>
 <ul><li><strong>Games:</strong> an interstitial after a level ends, and "Watch an ad to continue" on the game over screen</li><li><strong>AI tools with a usage limit:</strong> a "Watch an ad for one more use" button. Do not surprise people with an ad while they wait for a result.</li><li><strong>Notes, to-dos, budgeting:</strong> a banner below the list screen. Leave it off input screens.</li><li><strong>Reading apps:</strong> a banner in the list or at the end of the text, and an occasional interstitial when the reader returns to the list</li></ul>
 <div class="ad" data-addmememark="default"></div>
-<h2>Places that put your account at risk</h2>
+<h2 id="s3">Places that put your account at risk</h2>
 <ul><li><strong>Interstitials as the app opens or closes.</strong> Google does not allow them.</li><li><strong>An interstitial after every tap.</strong> The limit is one for every two user actions.</li><li><strong>Banners touching buttons.</strong> Right next to a "Next" button, a menu or a chat box, they are easy to tap by mistake. It can be a violation even if you did not mean it.</li><li><strong>Banners floating over content.</strong></li><li><strong>Text such as "Please click the ads".</strong> Never encourage clicks, in any wording.</li></ul>
-<h2>What you can and cannot give as a reward</h2>
+<h2 id="s4">What you can and cannot give as a reward</h2>
 <p>Things that <strong>work only inside the app and cannot be passed on to others</strong>, such as coins, items and hints, are fine. Cash, crypto, gift cards and anything else that works like money are not. Before the ad, say clearly what the user has to do and what they get, and let them keep using the app if they decline.</p>
-<h2>How to tell whether it works</h2>
+<h2 id="s5">How to tell whether it works</h2>
 <ol><li>For a week before adding ads, note the share of people who come back.</li><li>Add an ad in one place only and watch for a week.</li><li>If noticeably fewer people return, show the ad less often or move it.</li></ol>
 <p>If you change several places at once, you cannot tell which one made the difference.</p>
-<h2>Sources</h2><ul><li><a href="https://support.google.com/admob/answer/6275345?hl=en">Discouraged banner implementations (AdMob Help)</a></li><li><a href="https://support.google.com/admob/answer/6201362?hl=en">Disallowed interstitial implementations (AdMob Help)</a></li><li><a href="https://support.google.com/admob/answer/7313578?hl=en">Rewarded ads policies (AdMob Help)</a></li></ul>
+<h2 id="s6">Sources</h2><ul><li><a href="https://support.google.com/admob/answer/6275345?hl=en">Discouraged banner implementations (AdMob Help)</a></li><li><a href="https://support.google.com/admob/answer/6201362?hl=en">Disallowed interstitial implementations (AdMob Help)</a></li><li><a href="https://support.google.com/admob/answer/7313578?hl=en">Rewarded ads policies (AdMob Help)</a></li></ul>
 
-<h2>Read next</h2><ul class="list"><li><a href="ai-app-ads.html">How to add ads to an app you built with AI</a><span>Every step from test ads to your first payout, in order, with no coding knowledge needed.</span></li><li><a href="admob-ids.html">How to join AdMob and find your IDs</a><span>The difference between app IDs and ad unit IDs, what to decide before you sign up, and how long account review takes.</span></li><li><a href="ads-not-showing.html">What to check when ads do not show</a><span>If test ads appear but real ads do not, often nothing is broken and you only need to wait.</span></li><li><a href="app-ads-txt.html">What is app-ads.txt, and where do you put it?</a><span>How to upload this one-line file to your developer website, and what to do if you do not have a website.</span></li><li><a href="adsense-approval.html">Getting an AI-built website ready for AdSense approval</a><span>Why the ID goes on the site before you request a review, and how to check each reason for rejection.</span></li><li><a href="release-crash.html">When only the release version of your app crashes at launch</a><span>If your app crashes only in release builds after you add ads, code shrinking may have removed something the ads need.</span></li><li><a href="play-testing.html">Google Play's 12 testers for 14 days: how to prepare</a><span>The closed testing requirement for a first app from a personal developer account, step by step.</span></li><li><a href="invalid-clicks.html">I clicked my own ad: what to do about invalid clicks</a><span>What counts as invalid traffic, what to do after an accidental click, and habits that protect your account.</span></li><li><a href="consent-message.html">How to create an ad consent message for European users</a><span>Why apps made anywhere may need one, and the steps to publish it in AdMob.</span></li><li><a href="api-key-safety.html">Why you should never put an AI API key in your app</a><span>How to prevent the key leaks that often happen in apps built with AI, and what to do if yours is already out.</span></li></ul><p><a href="index.html">Estimate the ad revenue of your app</a></p></article></div>
+<nav class="more" aria-label="Read next"><strong>Read next</strong><ul class="titles"><li><a href="play-testing.html">Google Play's 12 testers for 14 days: how to prepare</a></li><li><a href="app-ads-txt.html">What is app-ads.txt, and where do you put it?</a></li></ul></nav></article><nav class="toc" aria-label="In this guide"><strong>In this guide</strong><ul><li><a href="#s1">The three types of ads</a></li><li><a href="#s2">Where to start, by type of app</a></li><li><a href="#s3">Places that put your account at risk</a></li><li><a href="#s4">What you can and cannot give as a reward</a></li><li><a href="#s5">How to tell whether it works</a></li><li><a href="#s6">Sources</a></li></ul></nav></div>
 </main>
 <footer><div class="wrap">Run by an individual, not affiliated with Google. AdMob and AdSense are trademarks of Google LLC.<br><a href="about.html">About and contact</a> · <a href="privacy.html">Privacy policy</a></div></footer>
+<script src="../search.js" defer></script>
   <script src="../addmememark/ads.js" defer></script>
 </body>
 </html>
