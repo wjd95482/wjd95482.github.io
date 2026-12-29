@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>App launch check: drop your folder and see what to fix | addmememark</title>
+<meta name="description" content="Drop the folder of an app you built with AI to find exposed secret keys, open databases and other things to fix before launch, with a request for your AI. Nothing is uploaded.">
+<meta property="og:title" content="App launch check: drop your folder and see what to fix">
+<meta property="og:description" content="Drop the folder of an app you built with AI to find exposed secret keys, open databases and other things to fix before launch, with a request for your AI. Nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="addmememark">
+<meta property="og:locale" content="en_US">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; img-src 'self' data:">
+<meta property="og:url" content="https://wjd95482.github.io/en/app-check.html">
+<meta property="og:image" content="https://wjd95482.github.io/og-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://wjd95482.github.io/en/app-check.html">
+<link rel="alternate" hreflang="ko" href="https://wjd95482.github.io/app-check.html">
+<link rel="alternate" hreflang="en" href="https://wjd95482.github.io/en/app-check.html">
+<link rel="alternate" hreflang="x-default" href="https://wjd95482.github.io/en/app-check.html">
+<meta name="google-site-verification" content="fqQNrzh_2igFyqGwKCjycuJxX19uQwk0haekxJShWyI">
+<meta name="naver-site-verification" content="a4c11954b4ca4b0db31f741d1528f88666fd5a19">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="index.html">addmememark</a><form id="search" role="search"><input type="search" aria-label="Search" placeholder="Search (Try: no ads, crash)" autocomplete="off" enterkeyhint="go"><div class="results" hidden></div><span role="status" class="sr"></span></form><nav><a href="app-check.html">App check</a><a class="wide" href="calculator.html">Calculator</a><a class="wide" href="index.html#tools">Tools</a><a href="index.html#guides">Guides</a><a class="wide" href="about.html">About</a><a href="../app-check.html" hreflang="ko" lang="ko">한국어</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<h1>Your AI says it is done. Is it ready to launch?</h1>
+<p>Drop your app folder here. You see what to fix before launch and get a request to paste into your AI.</p>
+<div class="drop" id="drop"><strong>Drop your app folder here</strong><span>or</span>
+<div class="actions"><button type="button" id="choose">Choose a folder</button><button type="button" class="plain" id="sample">See a sample result</button></div>
+<input type="file" id="folder" webkitdirectory hidden>
+<p id="message" role="status"></p>
+<p class="note">Nothing to install and no account. Files are read only inside this browser and never sent anywhere. Please use a computer.</p></div>
+</div></section>
+<div class="wrap" id="report" hidden>
+<p class="verdict" id="verdict" tabindex="-1"></p>
+<p class="note" id="scope"></p>
+<div class="report"><div id="groups"></div>
+<div id="fix"><h3>Ask your AI to fix it</h3><p>Paste this into the AI tool you built the app with.</p><pre class="request"><code id="request"></code></pre><button type="button" data-copy="request">Copy the request</button><p class="note">After the fixes, drop the folder again to check.</p></div></div>
+</div>
+<div class="wrap"><article>
+<h2 id="s1">What it checks</h2>
+<ul><li><strong>Exposed secret keys:</strong> keys from OpenAI, Anthropic, Stripe, Supabase, AWS or GitHub in the code</li><li><strong>Open databases:</strong> Firebase rules that let anyone write</li><li><strong>Apps that only work for you:</strong> server addresses that point to your own computer</li><li><strong>Things stores refuse:</strong> sample package names, debug signing, no privacy policy or account deletion</li><li><strong>Easy to miss:</strong> test ads, unfinished text, icon, version and page title</li></ul>
+<h2 id="s2">Are my files really not sent?</h2>
+<p>Yes, they stay with you. This page tells the browser to block connections that send data out, and it carries no ads. You can even go offline after opening it. When it finds a secret key, it shows only where it is, never the value.</p>
+<h2 id="s3">Which apps can I check?</h2>
+<p>Expo, React Native and Flutter apps, and websites. Choose the folder that contains <code>package.json</code>, <code>pubspec.yaml</code> or <code>index.html</code>. If you are not sure which one that is, ask your AI where the app folder is. Folders such as <code>node_modules</code> are skipped.</p>
+<h2 id="s4">Is my app safe if it passes?</h2>
+<p>Not necessarily. The check looks for common mistakes in the text of your code, so it can miss things or flag something harmless. It does not guarantee store approval or security. Continue with <a href="launch-checklist.html">the launch checklist</a> for what you need to check yourself.</p>
+<h2 id="s5">What comes next?</h2>
+<p>If there is nothing to fix, <a href="index.html">let your AI add ads</a>. If a secret key was found, start with <a href="api-key-safety.html">what to do about an exposed key</a>.</p>
+</article></div>
+<script src="../tools.js"></script>
+<script src="../check.js"></script>
+
+</main>
+<footer><div class="wrap">Run by an individual, not affiliated with Google. AdMob and AdSense are trademarks of Google LLC.<br><a href="about.html">About and contact</a> · <a href="privacy.html">Privacy policy</a></div></footer>
+<script src="../search.js" defer></script>
+</body>
+</html>
