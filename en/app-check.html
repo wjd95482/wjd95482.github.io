@@ -21,7 +21,7 @@
 <meta name="google-site-verification" content="fqQNrzh_2igFyqGwKCjycuJxX19uQwk0haekxJShWyI">
 <meta name="naver-site-verification" content="a4c11954b4ca4b0db31f741d1528f88666fd5a19">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../style.css?v=a99aeca5">
+<link rel="stylesheet" href="../style.css?v=372aed54">
 </head>
 <body>
 <header><div class="wrap"><a class="brand" href="index.html">addmememark</a><form id="search" role="search"><input type="search" aria-label="Search" placeholder="Search (Try: no ads, crash)" autocomplete="off" enterkeyhint="go"><div class="results" hidden></div><span role="status" class="sr"></span></form><nav><a href="app-check.html">App check</a><a class="wide" href="calculator.html">Calculator</a><a class="wide" href="index.html#tools">Tools</a><a href="index.html#guides">Guides</a><a class="wide" href="about.html">About</a><a href="../app-check.html" hreflang="ko" lang="ko">한국어</a></nav></div></header>
@@ -38,26 +38,27 @@
 <div class="wrap" id="report" hidden>
 <p class="verdict" id="verdict" tabindex="-1"></p>
 <p class="note" id="scope"></p>
+<div class="purpose" role="group" aria-label="What is it for?"><strong>What is it for?</strong><button type="button" class="plain" data-purpose="store">An app for the stores</button><button type="button" class="plain" data-purpose="site">A public website</button><button type="button" class="plain" data-purpose="own">A PC program or just for me</button><span class="note">If the guess is wrong, choose the right one. Only the checks that apply are shown.</span></div>
 <div class="report"><div id="groups"></div>
 <div id="fix"><h3>Ask your AI to fix it</h3><p>Paste this into the AI tool you built the app with.</p><pre class="request"><code id="request"></code></pre><button type="button" data-copy="request">Copy the request</button><p class="note">After the fixes, drop the folder again to check.</p></div></div>
 </div>
 <div class="wrap"><article>
 <h2 id="s1">What it checks</h2>
-<ul><li><strong>Exposed secret keys:</strong> keys from OpenAI, Anthropic, Stripe, Supabase, AWS or GitHub in the code</li><li><strong>Open databases:</strong> Firebase rules that let anyone write</li><li><strong>Apps that only work for you:</strong> server addresses that point to your own computer</li><li><strong>Things stores refuse:</strong> sample package names, debug signing, no privacy policy or account deletion</li><li><strong>Easy to miss:</strong> test ads, unfinished text, icon, version and page title</li></ul>
+<ul><li><strong>Exposed secret keys:</strong> keys from OpenAI, Anthropic, Stripe, Supabase, AWS, GitHub, Hugging Face or Slack in the code, also in other languages such as Python</li><li><strong>Open databases:</strong> Firebase rules that let anyone write</li><li><strong>Apps that only work for you:</strong> server addresses that point to your own computer</li><li><strong>Things stores refuse:</strong> sample package names, debug signing, no privacy policy or account deletion</li><li><strong>Easy to miss:</strong> test ads, unfinished text, icon, version and page title</li></ul>
 <h2 id="s2">Are my files really not sent?</h2>
 <p>Yes, they stay with you. This page tells the browser to block connections that send data out, and it carries no ads. You can even go offline after opening it. When it finds a secret key, it shows only where it is, never the value.</p>
 <h2 id="s3">Which apps can I check?</h2>
-<p>Expo, React Native and Flutter apps, and websites. Choose the folder that contains <code>package.json</code>, <code>pubspec.yaml</code> or <code>index.html</code>. If you are not sure which one that is, ask your AI where the app folder is. Folders such as <code>node_modules</code> are skipped.</p>
+<p>Expo, React Native and Flutter apps and websites get the full launch check. Other programs, such as Python, Java or C#, are searched only for exposed secret keys and open databases. Choose the folder that contains your code files. If you are not sure which one that is, ask your AI where the app folder is. Folders with installed packages or build results (<code>node_modules</code>, <code>dist</code>, <code>venv</code> and so on) are skipped.</p>
 <h2 id="s4">Is my app safe if it passes?</h2>
 <p>Not necessarily. The check looks for common mistakes in the text of your code, so it can miss things or flag something harmless. It does not guarantee store approval or security. Continue with <a href="launch-checklist.html">the launch checklist</a> for what you need to check yourself.</p>
 <h2 id="s5">What comes next?</h2>
 <p>If there is nothing to fix, <a href="index.html">let your AI add ads</a>. If a secret key was found, start with <a href="api-key-safety.html">what to do about an exposed key</a>.</p>
 </article></div>
-<script src="../tools.js?v=a99aeca5"></script>
-<script src="../check.js?v=a99aeca5"></script>
+<script src="../tools.js?v=372aed54"></script>
+<script src="../check.js?v=372aed54"></script>
 
 </main>
 <footer><div class="wrap">Run by an individual, not affiliated with Google. AdMob and AdSense are trademarks of Google LLC.<br><a href="about.html">About and contact</a> · <a href="privacy.html">Privacy policy</a></div></footer>
-<script src="../search.js?v=a99aeca5" defer></script>
+<script src="../search.js?v=372aed54" defer></script>
 </body>
 </html>

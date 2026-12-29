@@ -1,23 +1,27 @@
 // Checks an app folder inside the browser. Files are read, never sent: the page also blocks connections (see app-check.html).
 (function (root) {
   var SOURCE = /\.(jsx?|tsx?|mjs|dart|html|vue|svelte|astro)$/;
-  var EXTRA = /(^|\/)(package\.json|app\.json|pubspec\.yaml|\.gitignore|\.env(\.local|\.production)?|(firestore|storage)\.rules|database\.rules\.json|addmememark\/config\.(json|dart))$/;
-  var SKIP = ['node_modules', 'dist', 'build', 'out', 'ios', 'coverage', 'vendor', 'Pods'];
+  // Code of other languages and settings: searched for secret keys only.
+  var LANGUAGE = { py: 'Python', pyw: 'Python', ipynb: 'Python', java: 'Java', kt: 'Kotlin', swift: 'Swift', cs: 'C#', go: 'Go', rs: 'Rust', rb: 'Ruby', php: 'PHP', c: 'C/C++', cc: 'C/C++', cpp: 'C/C++', h: 'C/C++' };
+  var SETTINGS = /\.(sh|bat|cmd|ps1|ya?ml|toml|ini|cfg|properties|plist|pem|key)$|(config|secret|credential|settings|service|account|key|token)[^\/]*\.json$/i;
+  var ENV_FILE = /(^|\/)\.env(\.local|\.production)?$/;
+  var RULES = /(^|\/)((firestore|storage)\.rules|database\.rules\.json)$/;
+  var EXTRA = /(^|\/)(package\.json|app\.json|pubspec\.yaml|requirements\.txt|\.gitignore|app\/build\.gradle(\.kts)?)$/;
+  // Installed packages and build results, not the person's own code.
+  var SKIP = ['node_modules', 'dist', 'build', 'out', 'coverage', 'vendor', 'Pods', 'venv', 'env', 'virtualenv', 'site-packages', '__pycache__', '_internal', 'target', 'bin', 'obj', 'EBWebView'];
   var GENERATED = /^(src\/|lib\/|public\/)?addmememark\//;
   var NOT_SHIPPED = /(^|\/)(tests?|__tests__|e2e|scripts|integration_test)\/|\.(test|spec|config)\.\w+$|_test\.dart$/;
   var AI_KEY = /sk-(?=[\w-]*\d)(?=[\w-]*[A-Z])[\w-]{24,}/;
-  var OTHER_KEY = /\b(sk_live_[A-Za-z0-9]{16,}|rk_live_[A-Za-z0-9]{16,}|sb_secret_[\w-]{16,}|AKIA[A-Z0-9]{16}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_\w{30,})\b|-----BEGIN (RSA |EC )?PRIVATE KEY-----/;
+  var OTHER_KEY = /\b(sk_live_[A-Za-z0-9]{16,}|rk_live_[A-Za-z0-9]{16,}|sb_secret_[\w-]{16,}|AKIA[A-Z0-9]{16}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_\w{30,}|hf_[A-Za-z0-9]{30,}|xox[bp]-[\w-]{20,})\b|-----BEGIN (RSA |EC )?PRIVATE KEY-----/;
   var SENSITIVE = ['CAMERA', 'RECORD_AUDIO', 'ACCESS_FINE_LOCATION', 'ACCESS_BACKGROUND_LOCATION', 'READ_CONTACTS', 'READ_SMS', 'READ_MEDIA_IMAGES'];
 
-  /** Folders worth opening. Of android/ only the app build file matters. */
   function enter(path) {
-    var parts = path.split('/'), name = parts[parts.length - 1], android = parts.indexOf('android');
-    if (name[0] === '.' || SKIP.indexOf(name) >= 0) return false;
-    return android < 0 || parts.length === android + 1 || (parts.length === android + 2 && name === 'app');
+    var name = path.split('/').pop();
+    return name[0] !== '.' && SKIP.indexOf(name) < 0;
   }
+  function language(path) { return LANGUAGE[path.split('.').pop().toLowerCase()]; }
   function wanted(path) {
-    if (/(^|\/)android\//.test(path)) return /(^|\/)android\/app\/build\.gradle(\.kts)?$/.test(path);
-    return SOURCE.test(path) || EXTRA.test(path);
+    return SOURCE.test(path) || !!language(path) || EXTRA.test(path) || ENV_FILE.test(path) || RULES.test(path) || /(^|\/)addmememark\/config\.(json|dart)$/.test(path) || (SETTINGS.test(path) && !/(^|\/)(package-lock|tokenizer_config)\.json$/.test(path));
   }
 
   /** Supabase keys are tokens with the role written inside. */
@@ -27,6 +31,8 @@
     try { return /"service_role"/.test(atob(m[1].replace(/-/g, '+').replace(/_/g, '/'))); } catch (e) { return false; }
   }
   function secret(line) { return new RegExp('[\'"`]' + AI_KEY.source + '[\'"`]').test(line) || OTHER_KEY.test(line) || serviceRole(line); }
+  // Scripts and settings hold values without quotes.
+  function plainSecret(line) { return new RegExp('(^|[\\s\'"=:])' + AI_KEY.source).test(line) || OTHER_KEY.test(line) || serviceRole(line); }
   /** Rules that let anyone write. Reading is often public on purpose. */
   function openRules(text) {
     var code = text.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
@@ -41,93 +47,131 @@
     if (deps.expo) return 'expo';
     if (deps['react-native']) return 'native';
     if (deps.electron || deps['@tauri-apps/api']) return 'desktop';
-    if (deps.react || deps.vue || deps.svelte || deps.astro || files[dir + 'index.html'] !== undefined) return 'web';
+    if (deps.react || deps.vue || deps.svelte || deps.astro || deps['@angular/core'] || files[dir + 'index.html'] !== undefined) return 'web';
     return pkg ? 'other' : null;
   }
-  /** People often drop the folder above the project, so the project nearest to the top is used. */
-  function findProject(files) {
+  /** People often drop the folder above the project. Real app folders come before a lone index.html, which may be a guide or a part of a program. */
+  function findProjects(files) {
     var dirs = {};
     Object.keys(files).forEach(function (p) { if (/(^|\/)(package\.json|pubspec\.yaml|index\.html)$/.test(p)) dirs[p.replace(/[^/]*$/, '')] = true; });
-    var found = Object.keys(dirs).map(function (dir) { return { dir: dir, kind: kindOf(files, dir), depth: dir.split('/').length }; })
-      .filter(function (d) { return d.kind; })
-      .sort(function (a, b) { return (a.kind === 'other') - (b.kind === 'other') || a.depth - b.depth || (a.dir < b.dir ? -1 : 1); });
-    return found[0] || null;
+    return Object.keys(dirs).map(function (dir) {
+      var kind = kindOf(files, dir), page = kind === 'web' && files[dir + 'package.json'] === undefined;
+      return { dir: dir, kind: kind, page: page, rank: kind === 'other' ? 2 : page && dir ? 1 : 0, depth: dir.split('/').length };
+    }).filter(function (d) { return d.kind; })
+      .sort(function (a, b) { return a.rank - b.rank || a.depth - b.depth || (a.dir < b.dir ? -1 : 1); });
+  }
+  /** What the folder is, and where its app starts. */
+  function identify(files, sources) {
+    var projects = findProjects(files), first = projects[0] || null;
+    var code = Object.keys(files).filter(language);
+    if (first && first.rank === 0 && !first.page) {
+      var others = projects.filter(function (d) { return d.rank === 0 && d !== first && d.dir.indexOf(first.dir || '/') !== 0; });
+      return { kind: first.kind, dir: first.dir, others: others.map(function (d) { return d.dir.replace(/\/$/, ''); }) };
+    }
+    if (code.length) {
+      var text = code.map(function (p) { return files[p]; }).join('\n') + (files['requirements.txt'] || '');
+      var windowed = /^\s*(import|from)\s+(webview|tkinter|customtkinter|PyQt\d|PySide\d|wx|eel|pygame)\b|System\.Windows|javax\.swing/m.test(text);
+      var server = /^\s*(import|from)\s+(flask|django|fastapi|streamlit|gradio|starlette)\b|Microsoft\.AspNetCore|org\.springframework|net\/http|<\?php/m.test(text);
+      if (/com\.android\.application|import (UIKit|SwiftUI)\b/.test(text + (files['app/build.gradle.kts'] || files['app/build.gradle'] || ''))) return { kind: 'program', dir: '', guess: 'store', others: [] };
+      if (windowed || !server && (!first || code.length > sources.length)) return { kind: 'program', dir: '', guess: 'own', others: [] };
+      if (!first || first.kind === 'other') return { kind: 'program', dir: '', guess: 'site', others: [] };
+    }
+    return first && { kind: first.kind, dir: first.dir, others: [] };
   }
 
-  /** files: { path: text }. Returns null when there is no project. */
-  function checkApp(all) {
-    var project = findProject(all);
+  /**
+   * all: { path: text }. purpose: 'store' | 'site' | 'own' (a PC program or something only you use), guessed when left out.
+   * Returns null when there is no code. Secret keys and open databases are searched in the whole folder.
+   */
+  function checkApp(all, purpose) {
+    var paths = Object.keys(all).sort(), project = identify(all, paths.filter(function (p) { return SOURCE.test(p); }));
     if (!project) return null;
-    var kind = project.kind, files = {}, issues = [];
+    var kind = project.kind, files = {}, issues = [], native = kind === 'expo' || kind === 'flutter' || kind === 'native';
+    purpose = purpose || project.guess || (native ? 'store' : kind === 'web' ? 'site' : 'own');
     Object.keys(all).forEach(function (p) { if (p.indexOf(project.dir) === 0) files[p.slice(project.dir.length)] = all[p]; });
     var read = function (p) { return files[p] === undefined ? null : files[p]; };
+    var full = function (p) { return project.dir + p; };
     var add = function (level, id, at) { issues.push({ level: level, id: id, at: at || [] }); };
     var sources = Object.keys(files).filter(function (p) { return SOURCE.test(p) && !GENERATED.test(p) && p.indexOf('android/') !== 0; }).sort();
     var find = function (test, shippedOnly) {
       var hits = [];
       sources.forEach(function (p) {
         if (shippedOnly && NOT_SHIPPED.test(p)) return;
-        files[p].split('\n').forEach(function (line, i) { if (test(line)) hits.push(p + ':' + (i + 1)); });
+        files[p].split('\n').forEach(function (line, i) { if (test(line)) hits.push(full(p) + ':' + (i + 1)); });
       });
       return hits;
     };
     var by = function (pattern) { return function (line) { return pattern.test(line); }; };
     var warnAt = function (id, hits) { if (hits.length) add('warn', id, hits); };
-    var mobile = kind === 'expo' || kind === 'flutter' || kind === 'native';
+    var mobile = purpose === 'store';
 
-    var keys = find(secret);
-    ['.env', '.env.local', '.env.production'].forEach(function (f) {
-      if (read(f) === null) return;
-      var bundled = kind === 'flutter' && new RegExp('^\\s*-\\s*' + f.replace(/\./g, '\\.') + '\\s*$', 'm').test(read('pubspec.yaml') || '');
-      read(f).split('\n').forEach(function (line, i) {
-        var isPublic = /^\s*(export\s+)?(EXPO_PUBLIC_|NEXT_PUBLIC_|VITE_|REACT_APP_)/.test(line);
-        if ((AI_KEY.test(line) || OTHER_KEY.test(line) || serviceRole(line)) && (isPublic || bundled)) keys.push(f + ':' + (i + 1));
-      });
+    var keys = [], loose = [];
+    var ignored = function (envPath) { // by a .gitignore next to the file or in a folder above it
+      var parts = envPath.split('/').slice(0, -1);
+      for (var n = parts.length; n >= 0; n--) if (/^\/?(\*\*\/)?\.env\*?\s*$/m.test(all[parts.slice(0, n).concat('.gitignore').join('/')] || '')) return true;
+      return false;
+    };
+    paths.forEach(function (p) {
+      var env = ENV_FILE.test(p), dir = p.replace(/[^/]*$/, ''), test = secret, bundled = false;
+      if (env) {
+        bundled = new RegExp('^\\s*-\\s*' + p.slice(dir.length).replace(/\./g, '\\.') + '\\s*$', 'm').test(all[dir + 'pubspec.yaml'] || '');
+        test = function (line) { return plainSecret(line) && (bundled || /^\s*(export\s+)?(EXPO_PUBLIC_|NEXT_PUBLIC_|VITE_|REACT_APP_)/.test(line)); };
+        if (/\.env$/.test(p) && !ignored(p)) loose.push(p);
+      } else if (!SOURCE.test(p) && !language(p)) test = plainSecret;
+      else if (GENERATED.test(p)) return;
+      all[p].split('\n').forEach(function (line, i) { if (test(line)) keys.push(p + ':' + (i + 1)); });
     });
     if (keys.length) add('error', 'exposed-key', keys);
-    var open = ['firestore.rules', 'storage.rules', 'database.rules.json'].filter(function (f) { return read(f) !== null && openRules(read(f)); });
+    var open = paths.filter(function (p) { return RULES.test(p) && openRules(all[p]); });
     if (open.length) add('error', 'open-database', open);
+    warnAt('env-not-ignored', loose);
 
-    if (kind === 'expo') {
+    if (kind === 'expo' && mobile) {
       if (sources.some(function (p) { return /^app\.config\.[jt]s$/.test(p); })) add('manual', 'app-details');
       else {
         var app = (json(read('app.json') || '{}') || {}).expo || {}, android = app.android || {}, ios = app.ios || {};
         var names = [android.package, ios.bundleIdentifier].filter(Boolean);
-        if (!names.length) add('warn', 'no-app-name-id', ['app.json']);
-        else if (names.some(function (n) { return /^com\.(example|anonymous)\b/.test(n); })) add('error', 'sample-app-name-id', ['app.json']);
-        if (!app.icon && !android.icon && !android.adaptiveIcon) add('warn', 'no-icon', ['app.json']);
-        if (!app.version) add('warn', 'no-version', ['app.json']);
+        if (!names.length) add('warn', 'no-app-name-id', [full('app.json')]);
+        else if (names.some(function (n) { return /^com\.(example|anonymous)\b/.test(n); })) add('error', 'sample-app-name-id', [full('app.json')]);
+        if (!app.icon && !android.icon && !android.adaptiveIcon) add('warn', 'no-icon', [full('app.json')]);
+        if (!app.version) add('warn', 'no-version', [full('app.json')]);
         var asked = (android.permissions || []).map(function (p) { return String(p).split('.').pop(); }).filter(function (p) { return SENSITIVE.indexOf(p) >= 0; });
         if (asked.length) add('manual', 'permissions', asked);
       }
     }
-    if (kind === 'flutter' || kind === 'native') {
-      var file = read('android/app/build.gradle.kts') !== null ? 'android/app/build.gradle.kts' : 'android/app/build.gradle', gradle = read(file) || '';
-      if (/applicationId\s*=?\s*["']com\.example\b/.test(gradle)) add('error', 'sample-app-name-id', [file]);
+    if (mobile) {
+      var file = ['android/app/build.gradle.kts', 'android/app/build.gradle', 'app/build.gradle.kts', 'app/build.gradle'].filter(function (f) { return read(f) !== null; })[0], gradle = file ? read(file) : '';
+      if (kind !== 'expo' && /applicationId\s*=?\s*["']com\.example\b/.test(gradle)) add('error', 'sample-app-name-id', [full(file)]);
       // React Native puts the debug key in its debug block too, so only Flutter's single setting is certain.
-      if (kind === 'flutter' && /^\s*signingConfig\s*=?\s*signingConfigs\.(debug\b|getByName\("debug"\))/m.test(gradle)) add('error', 'debug-signing', [file]);
+      if (kind === 'flutter' && /^\s*signingConfig\s*=?\s*signingConfigs\.(debug\b|getByName\("debug"\))/m.test(gradle)) add('error', 'debug-signing', [full(file)]);
     }
-    var page = read('index.html') !== null ? 'index.html' : 'public/index.html', html = kind === 'web' ? read(page) : null;
+    var page = ['index.html', 'public/index.html', 'src/index.html'].filter(function (f) { return read(f) !== null; })[0];
+    // The page of a server program can be anywhere. A template without its own <head> says nothing.
+    if (!page && !native) page = sources.filter(function (p) { return /(^|\/)index\.html$/.test(p) && /<head/i.test(files[p]); }).sort(function (a, b) { return a.split('/').length - b.split('/').length; })[0];
+    var html = !native && purpose === 'site' && page ? read(page) : null;
     if (html !== null) {
-      if (!/<meta[^>]+name=["']viewport["']/i.test(html)) add('error', 'no-viewport', [page]);
-      if (!/<title>/i.test(html) || /<title>\s*(|Vite( \+ .*)?|React App|Document|Create Next App|Untitled.*)\s*<\/title>/i.test(html)) add('warn', 'default-title', [page]);
-      if (!/<meta[^>]+name=["']description["']/i.test(html)) add('warn', 'no-description', [page]);
-    } else if (kind === 'web') warnAt('default-title', find(by(/title:\s*['"]Create Next App['"]/)));
+      if (!/<meta[^>]+name=["']viewport["']/i.test(html)) add('warn', 'no-viewport', [full(page)]);
+      if (!/<title>/i.test(html) || /<title>\s*(|Vite( \+ .*)?|React App|Document|Create Next App|Untitled.*)\s*<\/title>/i.test(html)) add('warn', 'default-title', [full(page)]);
+      if (!/<meta[^>]+name=["']description["']/i.test(html)) add('warn', 'no-description', [full(page)]);
+    } else if (kind === 'web' && purpose === 'site') warnAt('default-title', find(by(/title:\s*['"]Create Next App['"]/)));
 
-    warnAt('local-address', find(by(/\bhttps?:\/\/(localhost|127\.0\.0\.1|10\.0\.2\.2|192\.168\.\d+\.\d+)\b/), true));
-    warnAt('unfinished-text', find(by(/lorem ipsum|coming soon|(기능|서비스|페이지)[은는이가]?\s*준비\s?중/i), true));
-    if (!find(by(/privacy|개인정보/i)).length) add('warn', 'no-privacy-policy');
-    if (mobile && find(by(/createUserWithEmailAndPassword|\.signUp\(|signInWithOAuth|signInWithPopup|signInWithCredential/)).length && !find(by(/delete[_-]?(my[_-]?)?(account|user)|delete (my |your )?account|탈퇴|계정\s?삭제/i)).length) add('warn', 'no-account-deletion');
-    if (read('.env') !== null && !/^\/?(\*\*\/)?\.env\*?\s*$/m.test(read('.gitignore') || '')) add('warn', 'env-not-ignored', ['.env']);
-    var testAds = find(by(/3940256099942544/), true);
-    if (/3940256099942544/.test(read('app.json') || '')) testAds.push('app.json');
-    if (/"testMode":\s*true/.test(read('addmememark/config.json') || '')) testAds.push('addmememark/config.json');
-    warnAt('test-ads', testAds);
-    warnAt('click-encouragement', find(by(/광고(를|좀)?\s*(꼭\s*)?(클릭|눌러)|click\s+(on\s+)?(the|our|this|an?)\s+ads?\b|support us by clicking/i)));
+    if (purpose !== 'own') {
+      warnAt('local-address', find(by(/\bhttps?:\/\/(localhost|127\.0\.0\.1|10\.0\.2\.2|192\.168\.\d+\.\d+)\b/), true));
+      warnAt('unfinished-text', find(by(/lorem ipsum|coming soon|(기능|서비스|페이지)[은는이가]?\s*준비\s?중/i), true));
+      if (!paths.some(function (p) { return (SOURCE.test(p) || language(p)) && !GENERATED.test(p) && /privacy|개인정보/i.test(all[p]); })) add('warn', 'no-privacy-policy');
+      if (mobile && find(by(/createUserWithEmailAndPassword|\.signUp\(|signInWithOAuth|signInWithPopup|signInWithCredential/)).length && !find(by(/delete[_-]?(my[_-]?)?(account|user)|delete (my |your )?account|탈퇴|계정\s?삭제/i)).length) add('warn', 'no-account-deletion');
+      var testAds = find(by(/3940256099942544/), true);
+      if (/3940256099942544/.test(read('app.json') || '')) testAds.push(full('app.json'));
+      if (/"testMode":\s*true/.test(read('addmememark/config.json') || '')) testAds.push(full('addmememark/config.json'));
+      warnAt('test-ads', testAds);
+      warnAt('click-encouragement', find(by(/광고(를|좀)?\s*(꼭\s*)?(클릭|눌러)|click\s+(on\s+)?(the|our|this|an?)\s+ads?\b|support us by clicking/i)));
+    }
     if (mobile) { add('manual', 'release-build'); add('manual', 'data-safety'); }
     var rank = { error: 0, warn: 1, manual: 2 };
     issues.sort(function (a, b) { return rank[a.level] - rank[b.level]; });
-    return { kind: kind, dir: project.dir, files: sources.length, issues: issues };
+    var counts = {};
+    paths.forEach(function (p) { var l = language(p) || (SOURCE.test(p) ? 'web' : ''); if (l) counts[l] = (counts[l] || 0) + 1; });
+    return { kind: kind, dir: project.dir, purpose: purpose, counts: counts, others: project.others, issues: issues };
   }
 
   if (typeof module === 'object' && module.exports) { module.exports = { checkApp: checkApp, enter: enter, wanted: wanted }; return; }
@@ -144,7 +188,7 @@
     'no-viewport': ['휴대폰 화면에 맞춰져 있지 않습니다', '휴대폰에서 글자가 아주 작게 보입니다.', '<head>에 viewport 태그를 넣으세요.'],
     'local-address': ['내 컴퓨터에서만 되는 주소가 있습니다', '다른 사람의 휴대폰이나 컴퓨터에서는 연결되지 않습니다.', '공개된 서버 주소로 바꾸세요. 개발할 때만 쓰는 코드라면 그대로 둬도 됩니다.'],
     'unfinished-text': ['미완성으로 보이는 문구가 있습니다', '스토어 심사에서 거절될 수 있습니다.', '기능을 완성하거나 화면에서 빼세요.'],
-    'no-privacy-policy': ['개인정보처리방침이 보이지 않습니다', 'Google Play, App Store, 구글 광고가 모두 요구합니다.', '실제로 모으는 정보를 적은 페이지를 만들고 앱에서 열 수 있게 연결하세요.'],
+    'no-privacy-policy': ['개인정보처리방침이 보이지 않습니다', '스토어와 구글 광고가 요구합니다. 정보를 모으지 않고 광고도 없는 사이트라면 필요 없을 수 있습니다.', '실제로 모으는 정보를 적은 페이지를 만들고 앱에서 열 수 있게 연결하세요.'],
     'no-account-deletion': ['가입은 있는데 계정 삭제가 없습니다', '스토어는 앱 안에서 계정을 삭제할 수 있어야 한다고 요구합니다.', '설정 화면에 계정 삭제 기능을 넣으세요.'],
     'env-not-ignored': ['비밀 값을 적는 .env 파일이 보호되지 않습니다', 'GitHub에 올릴 때 비밀 키가 함께 공개될 수 있습니다.', '.gitignore에 .env를 한 줄 추가하세요. 이미 올렸다면 키를 새로 만드세요.'],
     'no-app-name-id': ['앱 고유 이름이 정해지지 않았습니다', '스토어에 올리려면 필요하고, 출시한 뒤에는 바꿀 수 없습니다.', 'app.json에 com.내이름.앱이름 형식으로 정하세요.'],
@@ -166,7 +210,7 @@
     'no-viewport': ['The page is not set up for phones', 'Text looks tiny on a phone.', 'Add a viewport tag to <head>.'],
     'local-address': ['An address only works on your computer', 'Other phones and computers cannot reach it.', 'Use the address of your published server. Code that only runs during development can stay.'],
     'unfinished-text': ['Some text looks unfinished', 'Store review may reject the app.', 'Finish the feature or take it off the screen.'],
-    'no-privacy-policy': ['No privacy policy was found', 'Google Play, the App Store and Google ads all ask for one.', 'Publish a page that lists the data you really collect, and link to it from the app.'],
+    'no-privacy-policy': ['No privacy policy was found', 'Stores and Google ads ask for one. A site that collects nothing and has no ads may not need it.', 'Publish a page that lists the data you really collect, and link to it from the app.'],
     'no-account-deletion': ['People can sign up but not delete their account', 'Stores require account deletion inside the app.', 'Add it to the settings screen.'],
     'env-not-ignored': ['Your .env file with secret values is not protected', 'Its keys can become public when you push to GitHub.', 'Add a line with .env to .gitignore. If it was already pushed, replace the keys.'],
     'no-app-name-id': ['The app has no package name yet', 'Stores need one, and it can never change after release.', 'Set it in app.json, such as com.yourname.appname.'],
@@ -181,27 +225,44 @@
     'release-build': ['Install the release build on a phone and open it', 'Some problems never appear during development.', 'Open it, visit the main screens, then close and open it again.'],
     'data-safety': ['Fill in the data forms of the store to match your app', 'Ads count too, because they use a device identifier.', 'List what you collect with your AI first, then fill in the form.']
   };
-  var KIND = ko ? { expo: 'Expo 앱', flutter: 'Flutter 앱', native: 'React Native 앱', web: '웹사이트', desktop: 'PC 프로그램', other: '프로젝트' } : { expo: 'Expo app', flutter: 'Flutter app', native: 'React Native app', web: 'Website', desktop: 'Desktop app', other: 'Project' };
-  var GROUP = ko ? { error: '꼭 고쳐야 합니다', warn: '확인해 보세요', manual: '직접 확인할 것' } : { error: 'Fix before launch', warn: 'Take a look', manual: 'Check by hand' };
+  var KIND = ko ? { expo: 'Expo 앱', flutter: 'Flutter 앱', native: 'React Native 앱', web: '웹사이트', desktop: 'PC 프로그램', other: '프로젝트', program: '프로그램' } : { expo: 'Expo app', flutter: 'Flutter app', native: 'React Native app', web: 'Website', desktop: 'Desktop app', other: 'Project', program: 'Program' };
+  var GROUP = ko ? { error: '먼저 고치세요', warn: '확인해 보세요', manual: '직접 확인할 것' } : { error: 'Fix first', warn: 'Take a look', manual: 'Check by hand' };
   var el = function (tag, text, className) { var e = doc.createElement(tag); if (text) e.textContent = text; if (className) e.className = className; return e; };
   var places = function (at) { return at.slice(0, 5).join(', ') + (at.length > 5 ? (ko ? ' 외 ' + (at.length - 5) + '곳' : ' and ' + (at.length - 5) + ' more') : ''); };
 
   function request(issues) {
     var lines = ko
-      ? ['출시 전 점검에서 아래 문제가 나왔어. 하나씩 고쳐줘.', '고치기 전에 코드를 직접 확인하고, 문제가 아니라면 이유를 알려줘.', '비밀 키를 찾아도 값은 화면에 보여주지 마.', '내가 직접 해야 하는 일은 마지막에 순서대로 적어줘.', '']
-      : ['A pre-launch check found the problems below. Fix them one by one.', 'Look at the code before you change it, and tell me if something is not a problem.', 'Never print the value of a secret key.', 'At the end, list the steps only I can do, in order.', ''];
+      ? ['점검에서 아래 문제가 나왔어. 하나씩 고쳐줘.', '고치기 전에 코드를 직접 확인하고, 문제가 아니라면 이유를 알려줘.', '비밀 키를 찾아도 값은 화면에 보여주지 마.', '내가 직접 해야 하는 일은 마지막에 순서대로 적어줘.', '']
+      : ['A check found the problems below. Fix them one by one.', 'Look at the code before you change it, and tell me if something is not a problem.', 'Never print the value of a secret key.', 'At the end, list the steps only I can do, in order.', ''];
     return lines.concat(issues.map(function (i, n) { return (n + 1) + '. ' + TEXT[i.id][0] + (i.at.length ? ' (' + places(i.at) + ')' : '') + '\n   ' + TEXT[i.id][2]; })).join('\n');
   }
 
-  function show(r, note) {
+  /** Says plainly what was looked at, so that no result reads as more than it is. */
+  function scope(r) {
+    var langs = Object.keys(r.counts).filter(function (l) { return l !== 'web'; }), out = [];
+    var list = langs.map(function (l) { return l + ' ' + r.counts[l] + (ko ? '개' : ''); });
+    if (r.counts.web) list.push((ko ? '화면·웹 코드 ' : 'web and app code ') + r.counts.web + (ko ? '개' : ''));
+    out.push((ko ? '종류: ' : '') + KIND[r.kind] + (r.dir ? ' (' + r.dir.replace(/\/$/, '') + ')' : '') + (ko ? '. 읽은 코드 파일: ' : '. Code files read: ') + list.join(', ') + '.');
+    if (langs.length) out.push(ko ? langs.join(', ') + ' 코드는 비밀 키만 찾아봅니다. 기능이나 다른 보안 문제는 확인하지 않습니다.' : langs.join(', ') + ' code is searched for secret keys only, not for how it works or other security problems.');
+    if (r.others.length) out.push(ko ? '다른 앱도 들어 있습니다: ' + places(r.others) + '. 비밀 키는 함께 찾았지만 나머지는 그 폴더를 따로 넣어 확인하세요.' : 'There are other apps too: ' + places(r.others) + '. Secret keys were searched there as well. Drop those folders on their own for the rest.');
+    return out.join(' ');
+  }
+
+  var last = null, lastNote = '';
+  function show(files, note, purpose) {
+    var r = checkApp(files, purpose);
+    if (!r) return false;
+    last = files; lastNote = note || '';
     $('report').hidden = false;
+    doc.querySelectorAll('[data-purpose]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.purpose === r.purpose)); });
     var of = function (level) { return r.issues.filter(function (i) { return i.level === level; }); };
-    var errors = of('error').length, warns = of('warn').length;
+    var errors = of('error').length, warns = of('warn').length, own = r.purpose === 'own';
     $('verdict').className = 'verdict ' + (errors ? 'bad' : warns ? 'soso' : 'good');
-    $('verdict').textContent = errors ? (ko ? '아직 출시하지 마세요. 꼭 고칠 것이 ' + errors + '개 있습니다.' : 'Do not launch yet: ' + errors + (errors === 1 ? ' thing' : ' things') + ' to fix first.')
-      : warns ? (ko ? '큰 문제는 찾지 못했습니다. 확인할 것이 ' + warns + '개 있습니다.' : 'No serious problems found. ' + warns + (warns === 1 ? ' thing' : ' things') + ' to look at.')
+    $('verdict').textContent = errors ? (ko ? (own ? '' : '아직 출시하지 마세요. ') + '먼저 고칠 것이 ' + errors + '개 있습니다.' : (own ? '' : 'Do not launch yet: ') + errors + (errors === 1 ? ' thing' : ' things') + ' to fix first.')
+      : warns ? (ko ? '급한 문제는 찾지 못했습니다. 확인할 것이 ' + warns + '개 있습니다.' : 'No urgent problems found. ' + warns + (warns === 1 ? ' thing' : ' things') + ' to look at.')
+      : own ? (ko ? '노출된 비밀 키나 열린 데이터베이스는 찾지 못했습니다.' : 'No exposed secret keys or open databases found.')
       : (ko ? '찾은 문제가 없습니다.' : 'No problems found.');
-    $('scope').textContent = note || (KIND[r.kind] + (r.dir ? ' (' + r.dir.replace(/\/$/, '') + ')' : '') + (ko ? ', 코드 파일 ' + r.files + '개를 확인했습니다.' : ', ' + r.files + ' code files checked.'));
+    $('scope').textContent = (lastNote ? lastNote + ' ' : '') + scope(r);
     $('groups').textContent = '';
     ['error', 'warn', 'manual'].forEach(function (level) {
       if (!of(level).length) return;
@@ -220,7 +281,8 @@
     var fixable = r.issues.filter(function (i) { return i.level !== 'manual'; });
     $('fix').hidden = !fixable.length;
     $('request').textContent = request(fixable);
-    $('verdict').focus();
+    if (!purpose) $('verdict').focus();
+    return true;
   }
 
   var LIMIT = 4000;
@@ -264,11 +326,10 @@
     try {
       var into = collector();
       await read(into);
-      var got = into.done(), r = checkApp(got.files);
+      var got = into.done();
       $('message').textContent = got.full ? (ko ? '파일이 많아 ' + LIMIT + '개까지만 확인했습니다. 앱 폴더만 골라 다시 해 보세요.' : 'Too many files: only the first ' + LIMIT + ' were checked. Try the app folder itself.')
         : got.missed ? (ko ? '파일 ' + got.missed + '개는 읽지 못해 확인하지 않았습니다.' : got.missed + ' files could not be read and were not checked.') : '';
-      if (r) show(r);
-      else $('message').textContent = ko ? '앱을 찾지 못했습니다. package.json, pubspec.yaml, index.html 중 하나가 들어 있는 폴더를 넣어 주세요.' : 'No app found. Use the folder that contains package.json, pubspec.yaml or index.html.';
+      if (!show(got.files)) $('message').textContent = ko ? '확인할 수 있는 코드를 찾지 못했습니다. 코드 파일이 들어 있는 폴더를 넣어 주세요.' : 'No code found that can be checked. Use the folder that contains your code files.';
     } catch (e) {
       $('message').textContent = ko ? '폴더를 읽지 못했습니다. 다시 시도하거나 다른 브라우저를 써 보세요.' : 'The folder could not be read. Try again or use another browser.';
     }
@@ -317,13 +378,14 @@
     });
   });
   if (root.location.hash === '#drop') $('message').textContent = ko ? '여기에 폴더를 한 번 더 놓아 주세요.' : 'Please drop the folder here once more.';
+  doc.querySelectorAll('[data-purpose]').forEach(function (b) { b.addEventListener('click', function () { show(last, lastNote, b.dataset.purpose); }); });
   $('sample').addEventListener('click', function () {
     var fake = 'sk-' + 'aB3'.repeat(12);
     $('message').textContent = '';
-    show(checkApp({
+    show({
       'package.json': '{"dependencies":{"expo":"*"}}', 'app.json': '{"expo":{"version":"1.0.0","icon":"i.png","android":{"package":"com.example.diary"}}}',
       'src/ai.js': 'const url = "http://localhost:3000/chat";\nconst key = "' + fake + '";', 'src/Login.js': 'auth.signUp({ email });',
       'firestore.rules': 'allow read, write: if true;'
-    }), ko ? '예시로 만든 앱의 결과입니다.' : 'This is the result for a made-up app.');
+    }, ko ? '예시로 만든 앱의 결과입니다.' : 'This is the result for a made-up app.');
   });
 })(typeof window === 'object' ? window : globalThis);
