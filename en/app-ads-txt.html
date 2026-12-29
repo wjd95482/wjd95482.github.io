@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What is app-ads.txt, and where do you put it? | App Ad Calculator</title>
+<meta name="description" content="How to upload this one-line file to your developer website, and what to do if you do not have a website.">
+<meta property="og:title" content="What is app-ads.txt, and where do you put it?">
+<meta property="og:description" content="How to upload this one-line file to your developer website, and what to do if you do not have a website.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="App Ad Calculator">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://wjd95482.github.io/en/app-ads-txt.html">
+<meta property="og:image" content="https://wjd95482.github.io/og-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://wjd95482.github.io/en/app-ads-txt.html">
+<link rel="alternate" hreflang="ko" href="https://wjd95482.github.io/app-ads-txt.html">
+<link rel="alternate" hreflang="en" href="https://wjd95482.github.io/en/app-ads-txt.html">
+<link rel="alternate" hreflang="x-default" href="https://wjd95482.github.io/en/app-ads-txt.html">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><div class="wrap"><a href="index.html">App Ad Calculator</a><a href="index.html#tools">Tools</a><a href="index.html#guides">Guides</a><a href="about.html">About</a><a href="../app-ads-txt.html" hreflang="ko" lang="ko">한국어</a></div></header>
+<main>
+<div class="wrap"><article><h1>What is app-ads.txt, and where do you put it?</h1>
+<p class="date">Last checked <time datetime="2026-12-28">2026-12-28</time></p>
+<div class="answer"><p>It is a one-line file that says "this account may sell ads for this app". It goes at the <strong>root address</strong> of the developer website listed on the store.</p></div>
+<h2>Why you need it</h2>
+<p>It stops others from selling ads while pretending to be your app. Ad buyers read this file to check that a seller is genuine.</p>
+<h2>It contains one line</h2>
+<pre><code>google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0</code></pre>
+<p>Replace only the 16 digits after <code>pub-</code> with your own. They are the same 16 digits that follow <code>ca-app-pub-</code> in your AdMob IDs. The <code>f08c47fec0942fa0</code> at the end stands for Google and is the same for everyone.</p>
+<h2>How to upload it</h2>
+<ol><li>Enter your developer website in the app details on Google Play or the App Store.</li><li>Upload the file to the root of that website. If the site is <code>example.com</code>, the file must open at <code>example.com/app-ads.txt</code>. <code>example.com/files/app-ads.txt</code> does not work.</li><li>Open the address in a browser and check that you see the line.</li><li>Wait for AdMob to check it. This takes up to 24 hours.</li></ol>
+<div class="ad" data-addmememark="default"></div>
+<h2>If you do not have a website</h2>
+<p>If you cannot upload a file to a root address, Google says you can use Firebase Hosting. Whatever service you choose, what matters is <strong>whether it lets you put a file at the root of the address</strong>. Most blogs and document sharing services do not. You also need a privacy policy page to release an app, so it is handy to host both together.</p>
+<h2>If it is not verified</h2>
+<ul><li>Check that the address on the store matches the address where you uploaded the file.</li><li>Check that the file is named <code>app-ads.txt</code>. <code>ads.txt</code> is for ads on websites. Saving it as <code>app-ads.txt.txt</code> by accident is also common.</li><li>If the address opens your home page instead of the line, the file was not uploaded correctly.</li><li>If you just changed the website address on the store, it can take up to 24 hours to update.</li></ul>
+<h2>Sources</h2><ul><li><a href="https://support.google.com/admob/answer/9363762?hl=en">Set up an app-ads.txt file (AdMob Help)</a></li></ul>
+
+<h2>Read next</h2><ul class="list"><li><a href="ai-app-ads.html">How to add ads to an app you built with AI</a><span>Every step from test ads to your first payout, in order, with no coding knowledge needed.</span></li><li><a href="admob-ids.html">How to join AdMob and find your IDs</a><span>The difference between app IDs and ad unit IDs, what to decide before you sign up, and how long account review takes.</span></li><li><a href="ads-not-showing.html">What to check when ads do not show</a><span>If test ads appear but real ads do not, often nothing is broken and you only need to wait.</span></li><li><a href="ad-placement.html">Where should ads go in your app?</a><span>Good places for banner, interstitial and rewarded ads by type of app, and the places that put your account at risk.</span></li><li><a href="adsense-approval.html">Getting an AI-built website ready for AdSense approval</a><span>Why the ID goes on the site before you request a review, and how to check each reason for rejection.</span></li><li><a href="release-crash.html">When only the release version of your app crashes at launch</a><span>If your app crashes only in release builds after you add ads, code shrinking may have removed something the ads need.</span></li><li><a href="play-testing.html">Google Play's 12 testers for 14 days: how to prepare</a><span>The closed testing requirement for a first app from a personal developer account, step by step.</span></li><li><a href="invalid-clicks.html">I clicked my own ad: what to do about invalid clicks</a><span>What counts as invalid traffic, what to do after an accidental click, and habits that protect your account.</span></li><li><a href="consent-message.html">How to create an ad consent message for European users</a><span>Why apps made anywhere may need one, and the steps to publish it in AdMob.</span></li><li><a href="api-key-safety.html">Why you should never put an AI API key in your app</a><span>How to prevent the key leaks that often happen in apps built with AI, and what to do if yours is already out.</span></li></ul><p><a href="index.html">Estimate the ad revenue of your app</a></p></article></div>
+</main>
+<footer><div class="wrap">Run by an individual, not affiliated with Google. AdMob and AdSense are trademarks of Google LLC.<br><a href="about.html">About and contact</a> · <a href="privacy.html">Privacy policy</a></div></footer>
+  <script src="../addmememark/ads.js" defer></script>
+</body>
+</html>

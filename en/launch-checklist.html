@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Launch checklist for apps built with AI | App Ad Calculator</title>
+<meta name="description" content="A pre-launch checklist that shows only the items your app needs. Your progress is saved only in your browser.">
+<meta property="og:title" content="Launch checklist for apps built with AI">
+<meta property="og:description" content="A pre-launch checklist that shows only the items your app needs. Your progress is saved only in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="App Ad Calculator">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://wjd95482.github.io/en/launch-checklist.html">
+<meta property="og:image" content="https://wjd95482.github.io/og-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://wjd95482.github.io/en/launch-checklist.html">
+<link rel="alternate" hreflang="ko" href="https://wjd95482.github.io/launch-checklist.html">
+<link rel="alternate" hreflang="en" href="https://wjd95482.github.io/en/launch-checklist.html">
+<link rel="alternate" hreflang="x-default" href="https://wjd95482.github.io/en/launch-checklist.html">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><div class="wrap"><a href="index.html">App Ad Calculator</a><a href="index.html#tools">Tools</a><a href="index.html#guides">Guides</a><a href="about.html">About</a><a href="../launch-checklist.html" hreflang="ko" lang="ko">한국어</a></div></header>
+<main>
+<div class="wrap"><article><h1>Launch checklist for apps built with AI</h1>
+<p>An app your AI calls finished is not always ready to launch. Choose what applies to your app and only the items you need remain. Your progress is saved only in this browser.</p>
+<form id="checklist">
+<fieldset id="about-app"><legend>My app</legend><div class="pick"><label><input type="checkbox" id="has-android" checked><span>goes on Google Play</span></label><label><input type="checkbox" id="has-ios"><span>goes on the App Store</span></label><label><input type="checkbox" id="has-ads" checked><span>has ads</span></label><label><input type="checkbox" id="has-login"><span>has user accounts</span></label><label><input type="checkbox" id="has-ai"><span>has AI features</span></label><label><input type="checkbox" id="has-kids"><span>is also used by children</span></label></div></fieldset>
+<div class="sticky"><strong id="progress"></strong><div class="bar"><i id="progress-bar" style="width:0"></i></div></div>
+<div id="list">
+<h2>The app really works</h2><ul class="checks">
+<li><label><input type="checkbox" id="c-release"><span>I installed the release build and opened it<small>Some problems never show in the development version.</small></span></label></li>
+<li><label><input type="checkbox" id="c-offline"><span>It does not freeze without an internet connection</span></label></li>
+<li><label><input type="checkbox" id="c-first"><span>I deleted it, installed it again and used it like a new user</span></label></li>
+<li><label><input type="checkbox" id="c-temp"><span>There is no "coming soon", no sample text and no button that does nothing</span></label></li></ul>
+<h2>Secrets and personal data</h2><ul class="checks">
+<li><label><input type="checkbox" id="c-secret"><span>There are no secret keys or passwords in the code<small>Tell your AI: "Show me only where they are, not the values."</small></span></label></li>
+<li data-if="ai"><label><input type="checkbox" id="c-aikey"><span>The AI key is only on a server, and I set a monthly spending limit<small><a href="api-key-safety.html">Why this matters</a></small></span></label></li>
+<li data-if="ai"><label><input type="checkbox" id="c-aicost"><span>I checked that the AI bill is not higher than the revenue<small><a href="ai-cost.html">Calculate it</a></small></span></label></li>
+<li><label><input type="checkbox" id="c-policy"><span>The privacy policy opens at a web address and can be read inside the app</span></label></li>
+<li data-if="login"><label><input type="checkbox" id="c-delete"><span>Users can delete their account inside the app<small>Google Play also requires a way to request this on a web page outside the app.</small></span></label></li>
+<li data-if="login"><label><input type="checkbox" id="c-others"><span>One account cannot see the data of another<small>Create two accounts and check for yourself.</small></span></label></li></ul>
+<h2>Ads</h2><ul class="checks">
+<li data-if="ads"><label><input type="checkbox" id="c-ids"><span>I replaced the test IDs with my own<small><a href="id-check.html">Check your IDs</a></small></span></label></li>
+<li data-if="ads"><label><input type="checkbox" id="c-place"><span>No ads when the app opens or closes, and none right next to buttons<small><a href="ad-placement.html">Placement rules</a></small></span></label></li>
+<li data-if="ads"><label><input type="checkbox" id="c-consent"><span>I published a consent message for European users in AdMob<small><a href="consent-message.html">How to make one</a></small></span></label></li>
+<li data-if="ads"><label><input type="checkbox" id="c-adstxt"><span>app-ads.txt is on my developer website<small><a href="app-ads-txt.html">How to upload it</a></small></span></label></li>
+<li data-if="kids"><label><input type="checkbox" id="c-kids"><span>I checked the ad settings for children and the store's family policies<small>Age settings and allowed ads are different, and there are laws to check too.</small></span></label></li></ul>
+<h2>Stores</h2><ul class="checks">
+<li data-if="android"><label><input type="checkbox" id="c-play"><span>I created a Google Play developer account and verified my identity<small>Registration costs $25, once.</small></span></label></li>
+<li data-if="android"><label><input type="checkbox" id="c-testers"><span>I checked the closed testing requirement<small>Personal accounts created after November 13, 2023 need 12 testers for 14 days in a row. <a href="play-testing.html">Details</a></small></span></label></li>
+<li data-if="android"><label><input type="checkbox" id="c-api"><span>The target API level is 36 or higher<small>Required for new apps and updates since August 31, 2026.</small></span></label></li>
+<li data-if="android"><label><input type="checkbox" id="c-safety"><span>The Data safety form lists everything the app collects<small>Even if you collect nothing yourself, the ads SDK collects IP addresses, usage, diagnostics and device identifiers.</small></span></label></li>
+<li data-if="ios"><label><input type="checkbox" id="c-apple"><span>I joined the Apple Developer Program<small>It costs $99 a year.</small></span></label></li>
+<li data-if="ios"><label><input type="checkbox" id="c-shell"><span>The app does more than show a website<small>A simple wrapper around a website can be rejected.</small></span></label></li>
+<li data-if="login"><label><input type="checkbox" id="c-demo"><span>I provided a test account for the reviewer</span></label></li>
+<li><label><input type="checkbox" id="c-shots"><span>The store description and screenshots match the real app</span></label></li>
+<li><label><input type="checkbox" id="c-back"><span>I saved a copy of the code for the released version</span></label></li></ul>
+</div></form>
+<div class="ad" data-addmememark="default"></div>
+<h2>Limits of this checklist</h2><p>This list covers things people often miss. It does not guarantee approval, and your type of app or country may require more. For health, finance and children's apps, always read the store's separate policies.</p>
+<h2>Sources</h2><ul><li><a href="https://support.google.com/googleplay/android-developer/answer/14151465?hl=en">App testing requirements for new personal developer accounts (Play Console Help)</a></li><li><a href="https://support.google.com/googleplay/android-developer/answer/11926878?hl=en">Target API level requirements (Play Console Help)</a></li><li><a href="https://support.google.com/googleplay/android-developer/answer/10144311?hl=en">User Data policy (Play Console Help)</a></li><li><a href="https://support.google.com/googleplay/android-developer/answer/6112435?hl=en">Get started with Play Console (Play Console Help)</a></li><li><a href="https://developers.google.com/admob/android/privacy/play-data-disclosure?hl=en">Data disclosure for the ads SDK (Google)</a></li><li><a href="https://developer.apple.com/app-store/review/guidelines/">App Review Guidelines (Apple)</a></li></ul>
+</article></div>
+<script src="../tools.js"></script>
+
+</main>
+<footer><div class="wrap">Run by an individual, not affiliated with Google. AdMob and AdSense are trademarks of Google LLC.<br><a href="about.html">About and contact</a> · <a href="privacy.html">Privacy policy</a></div></footer>
+  <script src="../addmememark/ads.js" defer></script>
+</body>
+</html>

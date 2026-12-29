@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ad ID checker and app-ads.txt generator | App Ad Calculator</title>
+<meta name="description" content="Paste AdMob or AdSense IDs to see what each one is and where it goes, and get your app-ads.txt line.">
+<meta property="og:title" content="Ad ID checker and app-ads.txt generator">
+<meta property="og:description" content="Paste AdMob or AdSense IDs to see what each one is and where it goes, and get your app-ads.txt line.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="App Ad Calculator">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://wjd95482.github.io/en/id-check.html">
+<meta property="og:image" content="https://wjd95482.github.io/og-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://wjd95482.github.io/en/id-check.html">
+<link rel="alternate" hreflang="ko" href="https://wjd95482.github.io/id-check.html">
+<link rel="alternate" hreflang="en" href="https://wjd95482.github.io/en/id-check.html">
+<link rel="alternate" hreflang="x-default" href="https://wjd95482.github.io/en/id-check.html">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><div class="wrap"><a href="index.html">App Ad Calculator</a><a href="index.html#tools">Tools</a><a href="index.html#guides">Guides</a><a href="about.html">About</a><a href="../id-check.html" hreflang="ko" lang="ko">한국어</a></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<h1>Which ID is this, and where does it go?</h1>
+<p>Paste whatever you copied from AdMob or AdSense. Several IDs at once are fine. The text is checked in your browser and is not sent anywhere.</p>
+<div class="tool">
+<div class="in"><label for="ids">IDs, or code that contains them</label><textarea id="ids" spellcheck="false" autocomplete="off" placeholder="ca-app-pub-0000000000000000~0000000000&#10;ca-app-pub-0000000000000000/0000000000"></textarea></div>
+<div class="out" aria-live="polite"><ul class="ids" id="id-list"></ul><p id="id-message"></p>
+<div id="line-box" hidden><div class="note">The line for app-ads.txt (apps) or ads.txt (websites)</div><pre><code id="line"></code></pre><button type="button" data-copy="line">Copy the line</button></div></div>
+</div>
+</div></section>
+<div class="wrap"><article>
+<h2>How to tell the three IDs apart</h2>
+<div class="scroll"><table><thead><tr><th>Looks like</th><th>Name</th><th>Where it goes</th></tr></thead><tbody><tr><td><code>ca-app-pub-number~number</code></td><td>AdMob app ID</td><td>App settings file. One per app</td></tr><tr><td><code>ca-app-pub-number/number</code></td><td>AdMob ad unit ID</td><td>The code that shows ads. One per type of ad</td></tr><tr><td><code>ca-pub-number</code></td><td>AdSense publisher ID</td><td>The <code>&lt;head&gt;</code> of your website</td></tr></tbody></table></div>
+<h2>Common mistakes</h2>
+<ul><li><strong>Swapping the app ID and an ad unit ID.</strong> The app closes as soon as it opens, or ads do not show.</li><li><strong>Swapping Android and iOS IDs.</strong> They look the same, so this checker cannot tell. Compare the app name and platform in AdMob.</li><li><strong>Releasing with test IDs.</strong> An ID with <code>3940256099942544</code> in it is a Google test ID and earns nothing.</li><li><strong>Keeping the ID from an online example.</strong> If it belongs to someone else, they get the revenue.</li></ul>
+<div class="ad" data-addmememark="default"></div>
+<h2>What to do with the line</h2>
+<p>Paste it into a text editor, save it as <code>app-ads.txt</code> for an app or <code>ads.txt</code> for a website, and upload it to the root of your site. <a href="app-ads-txt.html">The app-ads.txt guide</a> has the full steps. If you already have the file, add this as a new line and keep the rest.</p>
+<h2>Are these IDs secret?</h2>
+<p>No. They ship inside apps and websites where anyone can see them. Passwords, verification codes and <a href="api-key-safety.html">API keys for AI services</a> are different: never paste or publish those.</p>
+<h2>Sources</h2><ul><li><a href="https://support.google.com/admob/answer/7356431?hl=en">Find your app IDs and ad unit IDs (AdMob Help)</a></li><li><a href="https://support.google.com/admob/answer/9363762?hl=en">Set up an app-ads.txt file (AdMob Help)</a></li></ul>
+</article></div>
+<script src="../tools.js"></script>
+
+</main>
+<footer><div class="wrap">Run by an individual, not affiliated with Google. AdMob and AdSense are trademarks of Google LLC.<br><a href="about.html">About and contact</a> · <a href="privacy.html">Privacy policy</a></div></footer>
+  <script src="../addmememark/ads.js" defer></script>
+</body>
+</html>
